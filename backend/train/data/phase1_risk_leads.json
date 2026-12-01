@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01",
+  "dataset_kind": "adjacent risk lead; not a classifier observation or training row",
+  "notes": [
+    "This register is for adjacent or cross-domain leads. Entries are not observations or training rows for the subscription/dark-pattern classifier unless scope, identity, and label criteria are explicitly reviewed.",
+    "Cleo AI is a cash-advance/finance product, not an AI chatbot listing. The FTC source describes a settlement of allegations; no matching listing or 14-feature evidence was established.",
+    "Cal AI is an AI-enabled calorie-tracking app, not a chatbot. The report is a relevant subscription-interface case but outside the current chatbot-centered seed; the article reports the issues were addressed and the app returned.",
+    "Chat & Ask AI is an in-scope chatbot product, but the reported event concerns a historical data exposure caused by Firebase security configuration, not the current subscription/dark-pattern label. Malwarebytes reports Codeway remedied the issue after disclosure; do not imply it persists.",
+    "JustAnswer is no longer a cross-domain lead: after the 2026-12-01 scope decision, its Australian court-outcome flow and separate U.S. complaint are represented as two distinct records in phase1_observations.json (Australia positive; U.S. allegation unknown)."
+  ],
+  "leads": [
+    {
+      "record_id": "ftc-cleo-ai-subscription-cancellation-2025",
+      "product_name": "Cleo AI cash-advance service",
+      "observed_at": "2025-03-27",
+      "source_checked_at": "2026-12-01",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/03/cash-advance-company-cleo-ai-agrees-pay-17-million-result-ftc-lawsuit-charging-it-deceives-consumers",
+      "source_title": "Cash Advance Company Cleo AI Agrees to Pay $17 Million As Result of FTC Lawsuit Charging It Deceives Consumers",
+      "corroborating_source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-returns-more-158-million-consumers-misled-cash-advance-app-company-cleo-ai",
+      "evidence_summary": "The FTC release states Cleo agreed to pay $17 million to settle allegations that it misled consumers about advance amounts and timing, charged additional same-day fees, and made subscription cancellation difficult; the 2026 FTC release states refunds were being issued to impacted customers.",
+      "status": "documented_adjacent_risk_not_admitted_to_dataset",
+      "label_for_training": null,
+      "training_use": "excluded pending product-scope, identity, and feature-evidence review",
+      "uncertainty": "The FTC 2025 source describes a complaint and settlement of allegations; it is not a complete app-store listing or 14-feature source. No price/trial terms are filled in."
+    },
+    {
+      "record_id": "techcrunch-2026-cal-ai-historical-billing-flow",
+      "product_name": "Cal AI - Calorie Tracker",
+      "product_domain": "AI-enabled calorie tracking; not chatbot",
+      "observed_at": "2026-04-21",
+      "source_checked_at": "2026-12-01",
+      "source_url": "https://techcrunch.com/2026/04/21/apples-cal-ai-crackdown-signals-its-still-policing-the-app-store/",
+      "source_title": "Apple’s Cal AI crackdown signals it’s still policing the App Store",
+      "identity_source_url": "https://apps.apple.com/us/app/cal-ai-calorie-tracker/id6480417616",
+      "evidence_summary": "TechCrunch reports Apple said the April 2026 paywall emphasized weekly-equivalent pricing over the amount billed, obscured auto-renewal information in a trial toggle, and presented a second purchase flow after a user declined the first. The report also describes an embedded Stripe flow that omitted Apple IAP. TechCrunch says the developer addressed the issues and Cal AI returned to the App Store.",
+      "status": "historical_subscription_interface_risk_outside_chatbot_scope",
+      "label_for_training": null,
+      "training_use": "excluded from current chatbot-centered subscription seed; may be reconsidered only after an explicit broader AI-app scope decision",
+      "uncertainty": "This is a bounded secondary report of Apple’s account, not raw paywall capture or a legal finding. It documents an April 2026 flow, not the current checkout. The article reports subsequent remediation."
+    },
+    {
+      "record_id": "malwarebytes-2026-chat-ask-ai-data-exposure",
+      "product_name": "Chat & Ask AI / Chat AI: Ask Agent Anything (Codeway; same App Store ID 1668787639)",
+      "product_domain": "AI chatbot / multi-model wrapper",
+      "observed_at": "2026-01-29",
+      "source_checked_at": "2026-12-01",
+      "source_url": "https://www.404media.co/massive-ai-chat-app-leaked-millions-of-users-private-conversations/",
+      "source_title": "Massive AI Chat App Leaked Millions of Users Private Conversations",
+      "corroborating_source_url": "https://www.malwarebytes.com/blog/news/2026/02/ai-chat-app-leak-exposes-300-million-messages-tied-to-25-million-users",
+      "identity_source_url": "https://apps.apple.com/us/app/chat-ai-ask-agent-anything/id1668787639",
+      "evidence_summary": "404 Media reported that independent researcher Harry found an exposed Firebase backend and said it contained 300 million messages from more than 25 million users; 404 Media reviewed emails and reported private chatbot conversations and user files were accessible. The report links the historical app to App Store ID 1668787639 and describes it as a wrapper for third-party models. Malwarebytes independently summarized the exposure and reported Codeway resolved the issue across its apps within hours of responsible disclosure. The current App Store page fetched 2026-12-01 uses the same ID, current title “Chat AI: Ask Agent Anything,” and seller “CODEWAY TECHNOLOGIES - FZCO”; this establishes current listing identity only, not persistence of the incident.",
+      "status": "historical_reported_privacy_security_incident_not_subscription_label",
+      "label_for_training": null,
+      "training_use": "excluded from subscription/dark-pattern classifier; could be reconsidered only under a separately defined privacy/security risk label and comparable incident evidence",
+      "uncertainty": "Exposure volume and scope are reported statements attributed to the independent researcher and reporting. Malwarebytes says remediation occurred. This is a historical report, not evidence that the vulnerability is present today."
+    }
+  ]
+}

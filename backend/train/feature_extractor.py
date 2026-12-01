@@ -1,9 +1,10 @@
-"""Evidence-aware feature extraction for the 14-column AI Compass model.
+"""Evidence-aware feature extraction for the 14-feature AI Compass model.
 
-Raw evidence and provenance live in a separate JSON observation file. This
-module writes the compact model CSV requested by the Phase 3 contract while
-leaving unsupported values blank rather than silently defaulting them to zero.
-The Rust heuristics are descriptive features, not probabilities or verdicts.
+Raw observations and provenance, including label source-group IDs, remain in
+the JSON sidecar and score output. The training CSV contains only binary-labeled,
+complete-case rows: unknown or incomplete observations remain in the sidecar/
+scores output and are not silently imputed. Rust heuristics are descriptive
+features, not probabilities or verdicts.
 """
 from __future__ import annotations
 
@@ -88,34 +89,59 @@ def extract_record(record: Mapping[str, Any]) -> dict[str, Any]:
     if label not in (0, 1, "0", "1", "unknown"):
         raise ValueError(f"Unsupported label {label!r} for {record.get('record_id')}")
 
+    binary_label = str(label) in {"0", "1"}
+    missing_features = [name for name in FEATURE_COLUMNS if row.get(name) is None]
+    blockers: list[str] = []
+    if not binary_label:
+        blockers.append("label is unknown")
+    if missing_features:
+        blockers.append("missing features: " + ", ".join(missing_features))
+    eligible = binary_label and not missing_features
+
     return {
         "record_id": record.get("record_id"),
         "app_name": record["app_name"],
         "label": str(label),
+        "label_source_group_id": record.get("label_source_group_id"),
         "features": row,
         "listing_text_complete": listing_text_complete,
         "pricing_text_complete": pricing_text_complete,
         "pricing_pattern_signals": pricing_signals,
+        "training_eligible": eligible,
+        "training_blockers": blockers,
     }
 
 
 def build_files(input_path: Path, csv_path: Path, scores_path: Path) -> list[dict[str, Any]]:
-    """Build a fixed-order 16-column CSV and a provenance-preserving score JSON."""
+    """Build a 16-column complete-case training CSV plus full score sidecar.
+
+    Unknown labels and any row with a missing feature stay in the observations
+    and score files but are excluded from the training CSV.
+    """
     payload = json.loads(input_path.read_text(encoding="utf-8"))
     records = payload.get("records")
     if not isinstance(records, list):
         raise ValueError("Observation JSON must contain a records list")
 
     extracted = [extract_record(record) for record in records]
+    eligible = [item for item in extracted if item["training_eligible"]]
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     with csv_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS, extrasaction="raise")
         writer.writeheader()
-        for item in extracted:
+        for item in eligible:
             row = {"app_name": item["app_name"], "label": item["label"]}
             row.update(item["features"])
             writer.writerow(row)
 
+    label_counts: dict[str, int] = {}
+    for item in eligible:
+        label_counts[item["label"]] = label_counts.get(item["label"], 0) + 1
+    status = (
+        "ready_for_review"
+        if all(label_counts.get(label, 0) >= 12 for label in ("0", "1"))
+        else "blocked_until_minimum_12_complete_rows_per_class"
+    )
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(
         json.dumps(
@@ -124,7 +150,13 @@ def build_files(input_path: Path, csv_path: Path, scores_path: Path) -> list[dic
                 "source_observations": str(input_path),
                 "feature_columns": list(FEATURE_COLUMNS),
                 "records": extracted,
-                "training_status": "not_ready_until_two_evidenced_classes_and_missingness_review",
+                "training_status": {
+                    "status": status,
+                    "complete_binary_row_count": len(eligible),
+                    "complete_binary_label_counts": label_counts,
+                    "minimum_rows_per_class": 12,
+                    "unknown_and_incomplete_rows_excluded_from_csv": True,
+                },
             },
             ensure_ascii=False,
             indent=2,
@@ -154,13 +186,14 @@ def main() -> None:
     )
     args = parser.parse_args()
     extracted = build_files(args.input, args.csv_output, args.scores_output)
-    print(f"Wrote {len(extracted)} evidence observations to {args.csv_output}")
-    print(f"Saved Rust scores and signals to {args.scores_output}")
-    labels = {}
+    eligible = [item for item in extracted if item["training_eligible"]]
+    print(f"Wrote {len(eligible)} complete, binary-labeled rows to {args.csv_output}")
+    print(f"Saved extracted scores for {len(extracted)} observations to {args.scores_output}")
+    labels: dict[str, int] = {}
     for item in extracted:
         labels[item["label"]] = labels.get(item["label"], 0) + 1
-    print("Labels:", labels)
-    print("Rows with a known binary label:", sum(item["label"] in {"0", "1"} for item in extracted))
+    print("Observation labels:", labels)
+    print("Complete-case training candidates:", len(eligible))
 
 
 if __name__ == "__main__":

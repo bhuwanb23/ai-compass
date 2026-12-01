@@ -1,6 +1,7 @@
 # AI Compass — Phase 2 Rust Module
 
-**Status:** Implemented and verified in this workspace on 2026-12-01.  
+**Status:** Implemented and verified in this workspace on 2026-12-01.
+
 **Package:** `compass_core` (PyO3 0.22, Maturin editable install).
 
 ## Exports
