@@ -1,0 +1,23 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at top, #182b3c 0, #0b1118 55%);
+  color: #eef4f7;
+}
+
+.intro-card {
+  width: min(100%, 42rem);
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid rgba(198, 224, 237, 0.16);
+  border-radius: 1.5rem;
+  background: rgba(17, 28, 38, 0.88);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.28);
+}
+
+.compass-mark { font-size: 2rem; }
+.eyebrow { color: #80d8c2; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; }
+h1 { margin: 0.35rem 0 0.75rem; font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -0.055em; }
+.lede { max-width: 32rem; font-size: 1.2rem; line-height: 1.55; }
+.muted { color: #aab8c2; line-height: 1.65; }

@@ -1,0 +1,31 @@
+# Python 3.11 recommended; pinned baseline from the Phase 0 plan.
+# pydantic-settings is included because app/utils/config.py imports it.
+
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.1
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# HTTP client
+httpx==0.28.0
+
+# ML core
+scikit-learn==1.5.2
+joblib==1.4.2
+numpy==1.26.4
+pandas==2.2.3
+
+# NLP / embeddings
+sentence-transformers==3.3.1
+
+# LLM client
+google-generativeai==0.8.3
+
+# Text processing
+rapidfuzz==3.10.1
+polars==1.14.0
+
+# Development and tests
+pytest==8.3.4
