@@ -1,6 +1,6 @@
 # 🧭 AI Compass — Master Build Plan
 
-**Status:** Phase 0 complete; Phase 1 data contract, sourced seed records, synthetic smoke-test fixture, and validation are in progress. A real classifier training set is not available yet.
+**Status:** Phase 0 complete; Phase 1 has sourced starter data and a synthetic smoke-test fixture but still needs a real labeled dataset. Phase 2 Rust module is implemented and verified. Phase 3 ML training has not started.
 
 **Scope:** Phase 0 through Phase 9
 
@@ -46,11 +46,17 @@
 
 ## Phase 2 — Rust Module (`compass_core`)
 
-- [ ] **2.1** `Cargo.toml` + `pyproject.toml` setup (maturin).
-- [ ] **2.2** Implement `score_buzzword_density()`.
-- [ ] **2.3** Implement `detect_pricing_dark_patterns()`.
-- [ ] **2.4** Implement `score_permission_anomaly()`.
-- [ ] **2.5** `maturin develop` build + Python smoke test.
+- [x] **2.1** `Cargo.toml` + `pyproject.toml` setup (Maturin, PyO3 0.22, release optimization profile).
+- [x] **2.2** Implement `score_buzzword_density()` with phrase-aware matching and neutral empty-input behavior.
+- [x] **2.3** Implement `detect_pricing_dark_patterns()` as cautious, text-only review signals.
+- [x] **2.4** Implement `score_permission_anomaly()` with category baselines, normalization, deduplication, and context-sensitive flags.
+- [x] **2.5** `maturin develop` build, Rust unit tests, Python smoke tests, and optimized release build.
+
+### Phase 2 verification (2026-12-01)
+
+- `cargo fmt --check`: passed; `cargo test`: 8 passed; release build: passed.
+- `maturin develop` installed the editable extension into `backend/.venv`; Python tests: 9 passed.
+- See [`PHASE2_RUST.md`](PHASE2_RUST.md) for commands, behavior, and calibration/scope caveats. In particular, the provided `×20` score formula saturates example outputs and the suggested `0.4` threshold conflicts with the neutral empty score; these are not calibrated classifier thresholds.
 
 ## Phase 3 — ML Training Pipeline
 

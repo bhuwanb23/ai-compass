@@ -2,6 +2,8 @@
 name = "compass_core"
 version = "0.1.0"
 edition = "2021"
+description = "Evidence-conscious text scoring helpers for AI Compass"
+authors = ["AI Compass Team"]
 
 [lib]
 name = "compass_core"
@@ -9,3 +11,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 pyo3 = { version = "0.22", features = ["extension-module"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

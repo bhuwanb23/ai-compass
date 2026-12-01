@@ -6,7 +6,7 @@ build-backend = "maturin"
 name = "compass_core"
 version = "0.1.0"
 requires-python = ">=3.11"
-description = "Rust text-scoring helpers for AI Compass"
+description = "Rust-powered, evidence-conscious text signals for AI Compass"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]
