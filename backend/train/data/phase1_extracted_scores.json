@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "source_observations": "/home/user/ai-compass/backend/train/data/phase1_observations.json",
+  "feature_columns": [
+    "price_per_week_usd",
+    "has_free_trial",
+    "auto_converts_trial",
+    "free_tier_exists",
+    "wraps_free_tool",
+    "permission_count",
+    "unexpected_permission_count",
+    "review_sentiment_score",
+    "buzzword_density",
+    "description_length_chars",
+    "developer_other_app_count",
+    "days_since_last_update",
+    "pricing_dark_pattern_count",
+    "claims_beats_competitor"
+  ],
+  "records": [
+    {
+      "record_id": "sophos-2023-chat-gbt-android",
+      "app_name": "Chat GBT (historical Android listing)",
+      "label": "1",
+      "features": {
+        "price_per_week_usd": 0.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": null,
+        "description_length_chars": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "listing_text_complete": false,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": [
+        "Trial/renewal wording present (verify disclosure)"
+      ]
+    },
+    {
+      "record_id": "sophos-2023-gai-assistant-ios",
+      "app_name": "GAI Assistant / Open Chat (historical iOS listing)",
+      "label": "1",
+      "features": {
+        "price_per_week_usd": 6.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": 1,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": null,
+        "description_length_chars": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "listing_text_complete": false,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": [
+        "Weekly billing interval mentioned (review total cost)",
+        "Trial/renewal wording present (verify disclosure)",
+        "No annual-price wording in the supplied text"
+      ]
+    },
+    {
+      "record_id": "sophos-2023-pocket-ai-chat-ios",
+      "app_name": "AI Chat – Chatbot AI Assistant / Pocket AI Chat (historical iOS listing)",
+      "label": "1",
+      "features": {
+        "price_per_week_usd": 8.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": 1,
+        "wraps_free_tool": 1,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": null,
+        "description_length_chars": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "listing_text_complete": false,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": [
+        "Weekly billing interval mentioned (review total cost)",
+        "Trial/renewal wording present (verify disclosure)"
+      ]
+    },
+    {
+      "record_id": "sophos-2023-genie-appnation-ios",
+      "app_name": "Genie AI Chatbot (historical iOS observation)",
+      "label": "1",
+      "features": {
+        "price_per_week_usd": 7.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": null,
+        "free_tier_exists": 1,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": null,
+        "description_length_chars": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "listing_text_complete": false,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": [
+        "Weekly billing interval mentioned (review total cost)"
+      ]
+    },
+    {
+      "record_id": "sophos-2023-ai-smith-ios",
+      "app_name": "AI Chatbot - Open Chat Writer / AI Smith (historical iOS observation)",
+      "label": "1",
+      "features": {
+        "price_per_week_usd": null,
+        "has_free_trial": null,
+        "auto_converts_trial": null,
+        "free_tier_exists": 1,
+        "wraps_free_tool": 1,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": null,
+        "description_length_chars": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "listing_text_complete": false,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": null
+    },
+    {
+      "record_id": "appstore-genie-1658377526-2026-12-01",
+      "app_name": "Chatbot AI Assistant - Genie (App Store snapshot 2026-12-01)",
+      "label": "unknown",
+      "features": {
+        "price_per_week_usd": null,
+        "has_free_trial": null,
+        "auto_converts_trial": null,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": 0.5490196078431373,
+        "description_length_chars": 3804,
+        "developer_other_app_count": null,
+        "days_since_last_update": 6,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": 0
+      },
+      "listing_text_complete": true,
+      "pricing_text_complete": false,
+      "pricing_pattern_signals": [
+        "Weekly billing interval mentioned (review total cost)",
+        "Tier name present; feature details not visible in supplied text"
+      ]
+    },
+    {
+      "record_id": "appstore-chat-smith-1559479889-2026-12-01",
+      "app_name": "Chat Smith: AI Chatbot & Agent (App Store snapshot 2026-12-01)",
+      "label": "unknown",
+      "features": {
+        "price_per_week_usd": 6.99,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "buzzword_density": 0.4823321554770318,
+        "description_length_chars": 3499,
+        "developer_other_app_count": null,
+        "days_since_last_update": 20,
+        "pricing_dark_pattern_count": 2,
+        "claims_beats_competitor": 0
+      },
+      "listing_text_complete": true,
+      "pricing_text_complete": true,
+      "pricing_pattern_signals": [
+        "Weekly billing interval mentioned (review total cost)",
+        "Trial/renewal wording present (verify disclosure)"
+      ]
+    }
+  ],
+  "training_status": "not_ready_until_two_evidenced_classes_and_missingness_review"
+}

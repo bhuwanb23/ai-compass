@@ -170,9 +170,20 @@ fn detect_pricing_dark_patterns(pricing_text: &str) -> Vec<String> {
 
     // 1. Weekly billing interval. Weekly billing alone is not a dark pattern;
     // this signal prompts a transparent total-cost comparison.
-    let weekly_signals = ["per week", "billed weekly", "week only", "weekly"];
+    let weekly_signals = [
+        "per week",
+        "billed weekly",
+        "week only",
+        "weekly",
+        "each week",
+        "every week",
+    ];
     let has_weekly_slash = text.contains("/week") || text.contains("/wk");
-    if has_weekly_slash || contains_any_phrase(&tokens, &weekly_signals) {
+    let has_weekly_price_phrase =
+        (text.contains('$') || text.contains('£') || text.contains('€') || text.contains('₹'))
+            && contains_any_phrase(&tokens, &["a week"]);
+    if has_weekly_slash || has_weekly_price_phrase || contains_any_phrase(&tokens, &weekly_signals)
+    {
         detected.push("Weekly billing interval mentioned (review total cost)".to_string());
     }
 
@@ -191,10 +202,34 @@ fn detect_pricing_dark_patterns(pricing_text: &str) -> Vec<String> {
         "renews at the end of the trial",
         "renews after the trial",
         "then you will be charged",
+        "automatically becomes",
+        "automatic subscription",
+        "automatic subscriptions",
+        "kicks in automatically",
+        "automatically kicks in",
+        "auto-renewing",
+        "auto renewing",
+        "subscriptions auto-renew",
+        "subscriptions auto renew",
+        "automatically renews",
+        "renews automatically",
     ];
     let has_trial = contains_any_phrase(&tokens, &["trial", "free trial"]);
     let has_cancel_before_trial = contains_any_phrase(&tokens, &["cancel before"]) && has_trial;
-    if contains_any_phrase(&tokens, &trial_conversion_signals) || has_cancel_before_trial {
+    let has_trial_end_charge = has_trial
+        && contains_any_phrase(
+            &tokens,
+            &[
+                "after the trial ends",
+                "after trial ends",
+                "after the free trial",
+            ],
+        )
+        && contains_any_phrase(&tokens, &["charged", "payment", "subscription", "billed"]);
+    if contains_any_phrase(&tokens, &trial_conversion_signals)
+        || has_cancel_before_trial
+        || has_trial_end_charge
+    {
         detected.push("Trial/renewal wording present (verify disclosure)".to_string());
     }
 
@@ -217,7 +252,10 @@ fn detect_pricing_dark_patterns(pricing_text: &str) -> Vec<String> {
         || contains_any_phrase(&tokens, &["per month", "monthly", "per mo"]);
     let has_annual_wording = text.contains("/yr")
         || text.contains("/year")
-        || contains_any_phrase(&tokens, &["per year", "yearly", "annual", "annually"]);
+        || contains_any_phrase(
+            &tokens,
+            &["per year", "yearly", "annual", "annually", "a year"],
+        );
     let has_recurring_price_context = has_weekly_interval
         || has_monthly_interval
         || contains_any_phrase(&tokens, &recurring_interval_signals);
@@ -520,6 +558,41 @@ mod tests {
             .iter()
             .any(|s| s.starts_with("Urgency/scarcity language")));
         assert!(signals.iter().any(|s| s.starts_with("Tier name present")));
+    }
+
+    #[test]
+    fn pricing_matching_covers_reported_weekly_and_trial_phrasings() {
+        let examples = [
+            "The three-day trial is a monthly $10 subscription that kicks in automatically after the trial ends; alternatively pay $30 a year.",
+            "The free three-day trial automatically becomes a $6 US weekly subscription fee.",
+            "A free-trial signup with automatic subscriptions at $8 a week.",
+            "A free trial or immediate subscription offer: $7 a week (totaling $364 a year), or $70 a year.",
+            "Weekly ($6.99), monthly ($9.99), or yearly ($49.99). After the free trial, payment is charged. Subscriptions auto-renew unless canceled.",
+        ];
+
+        for example in &examples[1..] {
+            let signals = detect_pricing_dark_patterns(example);
+            assert!(
+                signals
+                    .iter()
+                    .any(|s| s.starts_with("Weekly billing interval")),
+                "missing weekly signal for: {example}"
+            );
+        }
+        let genie = detect_pricing_dark_patterns(examples[3]);
+        assert!(
+            !genie
+                .iter()
+                .any(|s| s.starts_with("No annual-price wording")),
+            "a year-denominated offer should satisfy annual wording"
+        );
+        let chat_gbt = detect_pricing_dark_patterns(examples[0]);
+        assert!(
+            chat_gbt
+                .iter()
+                .any(|s| s.starts_with("Trial/renewal wording")),
+            "kicks-in-after-trial wording should trigger a review prompt"
+        );
     }
 
     #[test]

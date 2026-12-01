@@ -1,0 +1,8 @@
+app_name,price_per_week_usd,has_free_trial,auto_converts_trial,free_tier_exists,wraps_free_tool,permission_count,unexpected_permission_count,review_sentiment_score,buzzword_density,description_length_chars,developer_other_app_count,days_since_last_update,pricing_dark_pattern_count,claims_beats_competitor,label
+Chat GBT (historical Android listing),0.0,1,1,,,,,,,,,,,,1
+GAI Assistant / Open Chat (historical iOS listing),6.0,1,1,1,,,,,,,,,,,1
+AI Chat – Chatbot AI Assistant / Pocket AI Chat (historical iOS listing),8.0,1,1,1,1,,,,,,,,,,1
+Genie AI Chatbot (historical iOS observation),7.0,1,,1,,,,,,,,,,,1
+AI Chatbot - Open Chat Writer / AI Smith (historical iOS observation),,,,1,1,,,,,,,,,,1
+Chatbot AI Assistant - Genie (App Store snapshot 2026-12-01),,,,,,,,,0.5490196078431373,3804,,6,,0,unknown
+Chat Smith: AI Chatbot & Agent (App Store snapshot 2026-12-01),6.99,1,1,,,,,,0.4823321554770318,3499,,20,2,0,unknown

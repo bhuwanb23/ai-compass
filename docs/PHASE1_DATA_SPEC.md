@@ -10,6 +10,10 @@ The CSV columns, taxonomy IDs, field names, and group profiles below are AI Comp
 
 **Implementation fidelity note:** the exact earlier Phase 1 tables were not present in the checked-in files or retained context available during this pass. This is therefore a project-authored, reviewable v1 reconstruction from the described ten-feature design and the evidence rules—not a claim that every label/column name is a verbatim transcription of earlier chat text. If an earlier exact table is later available, reconcile it here before treating this version as locked.
 
+## Schema reconciliation addendum (2026-12-01)
+
+The 24-column file described below is the **synthetic smoke-test fixture**, not the real model-training matrix. The canonical real-model input is now a separate 16-column CSV with 14 locked features plus `app_name` and `label`; its feature list, missing-value rules, provenance sidecar, and current partial-seed status are specified in [`PHASE1_TRAINING_DATA.md`](PHASE1_TRAINING_DATA.md). Keep `ai_compass_smoke_test.csv` synthetic and out of training/evaluation. The current real-observation seed is partial, has five historical risk labels and two unknown snapshots, and is not trainable.
+
 Important distinctions:
 
 - A reported historical fleeceware example is not a finding about a current app with a similar name.

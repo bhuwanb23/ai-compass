@@ -26,7 +26,7 @@ Implementation: [`../rust/src/lib.rs`](../rust/src/lib.rs). Python smoke tests: 
 
 ### Pricing text signals
 
-The detector returns cautious review prompts for eight lexical patterns: weekly interval wording, trial/renewal wording, missing annual-price wording in the supplied excerpt, cancellation-claim/method ambiguity, urgency wording, reference-price wording, permission language near pricing, and a tier name without visible feature details.
+The detector returns cautious review prompts for eight lexical patterns: weekly interval wording, trial/renewal wording, missing annual-price wording in the supplied excerpt, cancellation-claim/method ambiguity, urgency wording, reference-price wording, permission language near pricing, and a tier name without visible feature details. Phrase coverage includes common listing variants such as “$7 a week,” “kicks in automatically after the trial,” “auto-renewing,” and “$70 a year”; these additions improve extraction recall but do not change the cautious meaning of each prompt.
 
 The wording deliberately avoids asserting that the behavior is deceptive. For example, weekly billing alone is not proof of a dark pattern, an urgency claim may be true, and absence of annual-price wording in an excerpt does not prove that no annual plan exists. A complete, dated screen/terms review is required before assigning a taxonomy label or accusing an app.
 
@@ -59,7 +59,7 @@ If the toolchain is managed by rustup, ensure the active `RUSTUP_HOME`/`CARGO_HO
 ## Verification record (2026-12-01)
 
 - Rust `cargo fmt --check`: passed.
-- Rust unit tests: **8 passed**.
+- Rust unit tests: **9 passed** (including weekly/trial phrasing variants observed in source material).
 - `maturin develop`: built and installed the editable CPython 3.11 extension.
 - Python smoke tests: **9 passed**.
 - Release build with LTO/one codegen unit: passed.

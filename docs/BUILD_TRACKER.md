@@ -1,153 +1,73 @@
 # AI Compass — Build & Decision Tracker
 
-**Updated:** 2026-12-01  
-**Current product scope:** v2 MVP, as described in the supplied notes.  
-**Latest stack proposal:** React + Vite frontend, FastAPI/Python backend, optional Rust/PyO3 module. The earlier Streamlit/Gradio suggestion is retained as history; no final stack choice was confirmed.  
-**Implementation status:** No code, test results, or deployment status were reported in the conversation. Items below are therefore tracked as planned/unconfirmed, not as completed work.
+**Updated:** 2026-12-01
 
-## 1. Current status snapshot
+**Workspace repository:** `/home/user/ai-compass`
 
-| Area | Status | Notes |
+**Current focus:** Phase 1 evidence collection. Phase 2 is complete and re-verified (9 Rust tests, 9 extension smoke tests); the Phase 3.1 extractor and a partial seed are in place, but there are no `0`-label records, so model training/evaluation has not started.
+
+## Phase 0 status
+
+| Item | Status | Evidence / notes |
 |---|---|---|
-| Problem and target user | Defined in supplied brief | Students, parents, and first-time AI adopters. |
-| Product concept | Defined | Consumer-facing AI trust, privacy, subscription, and benchmark context. |
-| v1 feature set | Superseded by v2, retained as history | See Project Spec. |
-| v2 feature scope | Proposed | Six core capabilities plus safer-alternative output. |
-| Full-stack architecture | Proposed, not selected | Latest notes propose React/Vite + FastAPI/Python + optional Rust/PyO3; see `docs/ARCHITECTURE.md`. |
-| Research source verification | Not confirmed | Claims and citations need a source register. |
-| Dataset / classifier | Not confirmed | No dataset or evaluation result supplied. |
-| Arena API integration | Not confirmed | API schema/history coverage need testing. |
-| Privacy profiles | Not confirmed | No JSON records or source dates supplied. |
-| UI / app / deployment | Not confirmed | No implementation or live demo reported. |
-| Test set / demo recording / submission | Not confirmed | Planned in the original deadline schedule only. |
+| 0.1 Monorepo skeleton | Complete | Backend, frontend, Rust, and docs folders/files created under `ai-compass/`. Existing product docs copied into the repo. |
+| 0.2 Git + ignore + branches | Complete | Baseline commit `f9f34ea` on `dev`; `main` was fast-forwarded. Bootstrap commit used a neutral project identity, not the user's identity. |
+| 0.3 Python environment | Complete | Python 3.11.18 venv; pinned requirements and maturin installed; import smoke test passed; `requirements.lock` generated. |
+| 0.4 Node environment | Complete | Node 20.20.2 / npm 10.8.2; Vite 8.4.0 + React project; dependencies and shadcn initialized; production build passed. Lint has one non-blocking warning. |
+| 0.5 Rust + maturin | Complete in this workspace | Rust 1.100.1 / Cargo 1.100.1 and maturin 1.16.0; `maturin develop` built the PyO3 module and import/call smoke test passed. Toolchain is in a sandbox cache, not in the repository. |
+| 0.6 Environment examples | Complete with credentials intentionally unset | Backend/frontend `.env.example` and ignored local blank `.env` files exist. No Gemini/OpenAI key was supplied. |
+| 0.7 Shared configuration | Complete | `config.py`, frontend constants, threshold semantics, and imports verified. |
 
-## 2. MVP work checklist
+## Verification results
 
-A checkbox means “not yet recorded as complete in this tracker,” not that work definitely has not happened elsewhere. Update the status and add links/evidence as the project progresses.
+- `python3.11` was not initially on PATH; Python 3.11.18 was installed via `uv` and used for `backend/.venv`.
+- Backend dependency imports passed for FastAPI, HTTPX, scikit-learn, sentence-transformers, Polars, and Pydantic Settings.
+- FastAPI `GET /api/health` returned HTTP 200 using both the test client and Uvicorn.
+- Both starter JSON files parse successfully.
+- Phase 2 replaced the Rust placeholders with three implemented PyO3 functions; Rust unit tests and Python extension smoke tests pass (details below).
+- Frontend `npm run build` passed. `npm run lint` reported one non-blocking `react(only-export-components)` warning in the generated shadcn button component; zero errors.
+- Frontend document returned HTTP 200; `/api/health` also returned HTTP 200 through the Vite proxy.
+- At the Phase 0 check, the frontend document and `/api/health` returned HTTP 200 through the local preview/proxy setup; current background-process liveness is not asserted by this tracker.
+- `.env` files are ignored; `.env.example` files are not ignored. No secret is committed.
 
-### A. Evidence and data foundation
+## Important setup decisions
 
-- [ ] Create a source register for fleeceware, privacy, competitor, and benchmark claims.
-- [ ] Build a small trust dataset with app name, aliases, category, evidence, label, alternative, source, and checked date.
-- [ ] Decide which listing signals can actually be obtained (price, permissions, reviews, description, trial terms).
-- [ ] Separate signals that require in-app inspection from signals available in public listings.
-- [ ] Create privacy profiles with policy URL/date, tier, region, retention, training use, third-party sharing, and confidence/notes.
-- [ ] Confirm the Arena API endpoint, response format, historical coverage, refresh cadence, and usage terms.
-- [ ] Confirm whether benchmark records contain a score, rank, or both; preserve the metric and observation date.
+- `pydantic-settings` is included because the shared settings module imports it; duplicate `httpx` was removed from the supplied requirements list.
+- Backend risk thresholds use probabilities from 0.0–1.0. The frontend displays equivalent percentages (for example, 0.65 → 65/100). Canonical API verdict values are `legit`, `caution`, and `avoid`.
+- Frontend requests use relative `/api` URLs so Vite can proxy them to the backend; the browser does not call localhost directly.
+- The sample `.env` files contain blank credentials. Configure a real key locally only if/when the LLM phase is reached.
+- The initial maturin build exposed that `python-source = "."` expected a Python package directory; that setting was removed from the extension-only Rust project, after which the build passed.
+- Python virtualenv, `node_modules`, Rust `target`, and sandbox-installed toolchains/caches are generated or environment-specific; recreate them on another machine using the README.
+- The Rust core functions are implemented; API routers remain scaffolding. No classifier, RAG pipeline, comparison, trending, or LLM business logic is implemented yet.
 
-### B. Trust classifier
+## Phase 1 status (2026-12-01)
 
-- [ ] Decide whether the target is binary (legit/risk) or multi-class (legit/caution/avoid); document label rules.
-- [ ] Assemble and label the proposed 50–80 records, recording sources and label rationale.
-- [ ] Reconcile the proposed sample counts (25–30 fleeceware, 25–30 legitimate, 10–15 borderline) with the total and target labels.
-- [ ] Split data before feature selection/model tuning; avoid duplicate apps or near-duplicates across train/test.
-- [ ] Train a baseline logistic regression; compare with a small random forest only if the dataset supports it.
-- [ ] Record confusion matrix, precision, recall, F1, test-set size, class balance, and limitations—not accuracy alone.
-- [ ] Show top contributing features and explain how they were computed.
-- [ ] Calibrate risk probabilities or call the output a score rather than a probability until calibrated.
-- [ ] Set and document verdict thresholds; include an “insufficient evidence”/abstain path.
-
-### C. Other evidence signals
-
-- [ ] Implement “Before You Pay” rules for only verified subscription/permission signals.
-- [ ] Annualize weekly pricing transparently (e.g., $4.99 × 52 ≈ $259.48/year).
-- [ ] Implement wrapper similarity against a small curated list; show the match and reason, not only a label.
-- [ ] Implement safer-alternative mapping for supported records.
-- [ ] Fetch benchmark history for 30/60/90 days where available and handle missing/renamed models.
-- [ ] Keep rank movement separate from score movement and show the benchmark/source/date.
-- [ ] Build a cautious summary for benchmark claims; do not make “hype” a certainty without evidence.
-- [ ] Ensure privacy text distinguishes free/paid tiers and does not generalize across plans or regions.
-
-### D. UX and app
-
-- [ ] Build a single input screen with a clear action and one responsive verdict card.
-- [ ] Display verdict, brief reason, supported risk signals, alternative, privacy, and benchmark context only when relevant.
-- [ ] Make unknown, stale, or conflicting evidence visible.
-- [ ] Keep generated explanations grounded in retrieved records and evidence.
-- [ ] Do not label an app “scam” based only on an embedding match, low benchmark rank, or missing record.
-- [ ] Review on a narrow/mobile viewport and verify the card is readable without scrolling through a wall of text.
-
-### E. Validation, documentation, and release
-
-- [ ] Build a 10–15-query test set with labels and expected evidence; mix high-risk apps, legitimate tools, wrappers, new models, and unknowns.
-- [ ] Report test-set results and sample size; do not imply production-grade generalization from a tiny prototype set.
-- [ ] Run smoke tests for unknown query, no API data, API failure, missing privacy record, and conflicting evidence.
-- [ ] Prepare the three-case demo: high-risk subscription app → legitimate tool → model/benchmark case with nuance.
-- [ ] Write Devpost copy that separates completed MVP from planned features.
-- [ ] Add sources, limitations, data date, and model evaluation to README/submission.
-- [ ] Choose and deploy the frontend/backend. Latest proposal: Vercel + Railway or Render; earlier v1 proposal: Streamlit Community Cloud or Hugging Face Spaces. Verify current plan limits and build support before choosing.
-- [ ] Record a two-minute demo video (the brief suggests Loom or OBS).
-- [ ] Confirm deployment and demo URL before submission.
-
-### F. Full-stack architecture proposal checklist
-
-- [ ] Decide whether the latest React + FastAPI architecture replaces the original Streamlit/Gradio prototype plan.
-- [ ] Decide whether comparison, trending, and Technical ↔ Plain Language are promoted from future work or stay out of the MVP.
-- [ ] Lock compatible dependency versions and commit frontend/backend/Rust lockfiles.
-- [ ] Define Pydantic request/response contracts, including evidence provenance, timestamps, confidence, and an unknown/insufficient-evidence state.
-- [ ] Configure development and production CORS/proxy behavior; keep all LLM/API credentials server-side.
-- [ ] Add upstream timeouts, error handling, caching, and a fallback path for Arena/LLM outages.
-- [ ] Load models once at FastAPI startup and keep CPU-bound predictions off the async event loop.
-- [ ] Decide whether Rust/PyO3 is required; if retained, compile and benchmark it against Python before citing any speedup.
-- [ ] Verify the hosting plans can build/run the selected Python, model, and Rust dependencies; recheck all “free tier” claims.
-
-## 3. Original timebox from the supplied plan
-
-The initial v1 plan proposed a roughly 12-hour sprint, before the newer React/FastAPI/Python/Rust architecture was supplied. This schedule is historical; the expanded stack and v2 scope require a fresh estimate and should not be assumed achievable as written.
-
-| Time block | Original activity | Intended output |
+| Item | Status | Evidence / limits |
 |---|---|---|
-| Hours 1–2 | Data foundation | Curated `trust_db.json`; basic Arena API fetch and history comparison. |
-| Hours 3–5 | Core logic | Retrieval/fuzzy matching, evidence gathering, verdict synthesis, alternatives, hype signal. |
-| Hours 6–8 | Frontend and UX | One Streamlit/Gradio input screen and a styled verdict card. |
-| Hours 9–10 | Test set and documentation | 10–15 queries, results, Devpost description. |
-| Hours 11–12 | Deploy and submit | Public demo, two-minute screen recording, submission. |
+| Project-owned taxonomy and 24-column schema | Complete | See [`PHASE1_DATA_SPEC.md`](PHASE1_DATA_SPEC.md). Taxonomy IDs and field names are AI Compass design choices, not copied from an external repository. |
+| Historical fleeceware seed | Partial, bounded | Five named examples from Sophos X-Ops (2023) are recorded with identifiers and source dates. Current app status/pricing remains unknown; no unsupported entries were added to reach a quota of 20. |
+| Product identity lookup seed | Complete, narrow scope | 25 official product identities; all have `risk_status: not_assessed`, so presence does not imply safety/privacy certification. |
+| Privacy profiles | Complete for current seed | 25 source-linked records include plan/feature scope and unknown fields. Recheck policies before public display. |
+| CSV | Smoke-test fixture only | 60 synthetic rows, all explicitly marked synthetic; not a training/evaluation dataset. |
+| Canonical training matrix | Specified; partial data | 14 model features + `app_name`/`label` (16 columns); evidence/provenance stays in a sidecar. See [`PHASE1_TRAINING_DATA.md`](PHASE1_TRAINING_DATA.md). |
+| Evidence-backed seed | Partial, not trainable | `ai_compass_training_seed.csv` has 7 observations (5 historical risk labels from one Sophos report; 2 current unknown snapshots); no negative class. Rust scores are saved separately. |
+| Feature extraction | Implemented, preliminary | `backend/train/feature_extractor.py` uses the compiled Rust extension for complete descriptions/pricing excerpts and leaves incomplete/unknown fields blank. Python tests cover the contract. |
+| Validation | Passed for fixtures/seed generation | `python backend/train/build_phase1_fixture.py && python backend/train/validate_phase1_data.py`; synthetic fixture remains 24 columns; real seed generator writes the 16-column matrix. |
+| Real labeled classifier dataset | Not complete | More independent, evidence-backed positive and negative controls are needed; official identity alone is not a negative label. No classifier is trained. |
 
-The v2 plan adds a classifier, privacy profiles, wrapper checks, and subscription alerts. Prioritize a smaller working flow over claiming unsupported breadth if the deadline is tight.
+## Phase 2 status (2026-12-01)
 
-## 4. Demo acceptance criteria
-
-A demo is ready when:
-
-- A supported high-risk example produces a verdict tied to visible evidence and a verified price/alternative.
-- A legitimate mainstream product is not incorrectly flagged simply because it is popular, has a free tier, or has no curated record.
-- A model query shows the benchmark name, metric, date, and historical comparison—or clearly says data is unavailable.
-- A privacy statement cites the appropriate plan/policy and checked date.
-- An unknown query returns uncertainty rather than fabricated facts.
-- The app still gives a graceful result if the live benchmark API or LLM service fails.
-- Every screenshot/demo claim is labeled as a live result, test result, mock example, or future feature as appropriate.
-
-## 5. Risks and mitigations
-
-| Risk | Why it matters | Mitigation to track |
+| Item | Status | Evidence / limits |
 |---|---|---|
-| Tiny or biased labeled dataset | A high score may be unstable or misleading. | Keep a held-out test set, report counts and multiple metrics, call it a prototype. |
-| DARKFLEECE metric confusion | The paper’s UI-analysis results are not this project’s metadata classifier results. | Describe it as inspiration; cite the paper separately; report AI Compass evaluation independently. |
-| Inaccessible signals | A name-only query may not reveal trial/cancellation flows or actual permissions. | Use curated evidence, record provenance, and say “unknown” when unavailable. |
-| Stale privacy information | Policies and tier settings change. | Store source, tier, region, and last-checked date; refresh before demo. |
-| Leaderboard instability/gameability | Rank is not ground truth and may change with votes or methodology. | Show benchmark/method/date and treat it as one performance signal. |
-| Unsupported scam accusation | Could harm users and the project’s credibility. | Use evidence-based, qualified wording and an abstain/caution state. |
-| Scope creep | Six MVP features plus future ideas may exceed the available time. | Ship one credible end-to-end journey; label roadmap items clearly. |
-| Live demo dependency failure | External APIs/LLMs can fail during judging. | Cache sample data and prepare a clearly labeled fallback/demo mode. |
+| Cargo/Maturin/PyO3 setup | Complete | `rust/Cargo.toml`, `rust/pyproject.toml`; PyO3 0.22.6, CPython 3.11 editable install. |
+| Buzzword feature | Implemented | Phrase-aware lexical score, bounded `[0, 1]`, empty input neutral at `0.5`; no accuracy/probability claim. |
+| Pricing text signals | Implemented | Eight cautious review prompts; phrases do not establish deception. |
+| Permission review ratio | Implemented | Category baseline, normalized/deduplicated names, contextual flags; not a security verdict. |
+| Verification | Passed | `cargo fmt --check`; `cargo test` (9 passed); `maturin develop`; Rust-extension tests (9 passed); feature-extractor tests (7 passed); optimized release build and `git diff --check` passed after the phrase-coverage update. |
+| Calibration/integration | Outstanding | The specified `×20` formula saturates the sample outputs (1.0/0.0), and a proposed `>0.4` threshold would misclassify the neutral empty score. Calibrate before classifier use. No backend API wiring yet. |
 
-## 6. Decisions to record
+See [`PHASE2_RUST.md`](PHASE2_RUST.md) for build steps and the score/label caveats.
 
-These are unresolved in the supplied materials; record a decision and date when chosen.
+## Remaining phases
 
-- [ ] **Input coverage:** Which exact app/model names and languages are supported in the demo?
-- [ ] **Classifier labels:** Binary risk score, three-class verdict, or both? What are the label definitions?
-- [ ] **Evidence threshold:** What minimum evidence is required for Legit/Caution/Avoid, and when does the app abstain?
-- [ ] **Data acquisition:** How will listing price, permissions, reviews, and subscription details be collected lawfully and consistently?
-- [ ] **Benchmark source:** What endpoint/fields/history window are actually available and stable?
-- [ ] **Privacy scope:** Which 20–30 tools can be researched with reliable, current sources? Which region and plan?
-- [ ] **LLM provider:** OpenAI or Gemini, or no external LLM for the first demo?
-- [ ] **Stack/hosting:** Confirm React + Vite + FastAPI vs the earlier Streamlit/Gradio option; confirm Vercel + Railway/Render vs Streamlit Cloud/Hugging Face Spaces. Verify current costs, quotas, build support, and Rust compatibility.
-- [ ] **Rust/PyO3:** Keep the Rust module, or defer it unless a benchmark proves value? Who owns the build/integration?
-- [ ] **MVP cut line:** Which feature is dropped first if time/data is insufficient?
-- [ ] **Submission timing:** The original notes state a deadline of **Dec 1, 2026 at 11:45 pm PST**; confirm the applicable event deadline and timezone.
-
-## 7. Change log
-
-| Date | Change |
-|---|---|
-| 2026-12-01 | Consolidated the supplied v1 Define → Ideate → Prototype plan, competitor/judging benchmark, and AI Compass v2 feature blueprint into a master spec and tracker. |
+The current phase sequence and acceptance items are in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md). Phase 1's real labeled dataset is still outstanding; keep all synthetic rows out of training/evaluation and do not treat official product identity as a safety label. Phase 2 is complete; Phase 3 model training/evaluation and later phases remain as tracked there.

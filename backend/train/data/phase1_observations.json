@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "source_checked_at": "2026-12-01",
+  "dataset_kind": "partial evidence-backed seed; not a trainable corpus",
+  "notes": [
+    "Historical risk labels refer only to the dated report observation, not current app behavior or a legal fraud finding.",
+    "Current App Store snapshots are separate temporal records and remain unknown-label unless independently assessed.",
+    "Unknown or unmeasured features are null and will be blank in the CSV; they are not silently converted to zero.",
+    "The current app-store pages for iOS IDs 1658377526 and 1559479889 do not retroactively change the 2023 Sophos observations."
+  ],
+  "records": [
+    {
+      "record_id": "sophos-2023-chat-gbt-android",
+      "app_name": "Chat GBT (historical Android listing)",
+      "platform": "Android",
+      "store_identifier": "chatgpt.openai.gpt.chat",
+      "origin_type": "historical_report",
+      "observed_at": "2023-05-17",
+      "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+      "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+      "source_checked_at": "2026-12-01",
+      "label": 1,
+      "label_rationale": "Sophos X-Ops reported this historical listing as a fleeceware example: a three-day trial automatically became a $10/month subscription after three free uses; this is a dated risk label, not a legal finding or current-status claim.",
+      "listing_text": null,
+      "listing_text_complete": false,
+      "pricing_text": "The default option for the three-day trial is a monthly $10 subscription that kicks in automatically after the trial ends; alternatively, the user can pay $30 upfront for an annual subscription.",
+      "features": {
+        "price_per_week_usd": 0.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "Sophos reports monthly and annual prices for this observation, not a weekly rate; 0 means no weekly price was reported in this captured offer, not a claim about all versions.",
+        "has_free_trial": "Sophos reports a three-day trial.",
+        "auto_converts_trial": "Sophos reports the trial automatically becomes a monthly subscription.",
+        "free_tier_exists": "Sophos reports a free app locked after three uses, but the source does not establish an ongoing no-cost tier; left unknown.",
+        "wraps_free_tool": "The report says the listing claimed to be an alternative to ChatGPT and claimed a model called Chat GPT; it does not establish an API implementation for this specific Android listing."
+      },
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Historical Android listing and behavior observed by Sophos in May 2023; current app status unknown."
+        },
+        {
+          "source_url": "https://play.google.com/store/apps/details?id=chatgpt.openai.gpt.chat",
+          "scope": "Historical Google Play identifier linked by Sophos; page is removed/unavailable at the current check."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "sophos-2023-gai-assistant-ios",
+      "app_name": "GAI Assistant / Open Chat (historical iOS listing)",
+      "platform": "iOS",
+      "store_identifier": "1573689978",
+      "origin_type": "historical_report",
+      "observed_at": "2023-05-17",
+      "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+      "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+      "source_checked_at": "2026-12-01",
+      "label": 1,
+      "label_rationale": "Sophos reports a three-day trial converting to a $6/week subscription after a three-input daily limit. App name aliases in the report are retained; current identity/status is unknown.",
+      "listing_text": null,
+      "listing_text_complete": false,
+      "pricing_text": "The free three-day trial automatically becomes a $6 US (or £6 for UK users) weekly subscription fee.",
+      "features": {
+        "price_per_week_usd": 6.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": 1,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "Sophos reports $6 per week for the US offer; the separate £6 UK price is not converted or merged.",
+        "has_free_trial": "Sophos reports a three-day trial.",
+        "auto_converts_trial": "Sophos says the trial automatically became the weekly subscription.",
+        "free_tier_exists": "Sophos reports three inputs per day before the trial prompt; this is limited free access, not a quality or safety claim.",
+        "wraps_free_tool": "The report describes ChatGPT-related behavior but does not unambiguously map its API statement to this listing identity; left unknown."
+      },
+      "identity_notes": [
+        "Sophos uses GAI Assistant, Ask AI Assistant, and Open Chat listing wording in this section. This record preserves the numeric App Store ID linked by the earlier project record; the current listing identity is not inferred from name similarity."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Historical listing behavior and price terms as reported in May 2023."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/open-chat-ai-chatbot/id1573689978",
+          "scope": "The App Store URL cited by Sophos; current listing could not be fetched during this check."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "sophos-2023-pocket-ai-chat-ios",
+      "app_name": "AI Chat – Chatbot AI Assistant / Pocket AI Chat (historical iOS listing)",
+      "platform": "iOS",
+      "store_identifier": "1659730883",
+      "origin_type": "historical_report",
+      "observed_at": "2023-05-17",
+      "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+      "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+      "source_checked_at": "2026-12-01",
+      "label": 1,
+      "label_rationale": "Sophos described a free-trial prompt, automatic $8/week subscription, repeated interruptions, and a delayed close control. Historical qualified report only; not a current or legal finding.",
+      "listing_text": null,
+      "listing_text_complete": false,
+      "pricing_text": "A free-trial signup with automatic subscriptions at $8 a week; the prompt could only be bypassed after waiting a few minutes for a window-closing X to appear.",
+      "features": {
+        "price_per_week_usd": 8.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": 1,
+        "wraps_free_tool": 1,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "Sophos reports $8 per week in the 2023 observation.",
+        "has_free_trial": "Sophos reports a free-trial signup prompt.",
+        "auto_converts_trial": "Sophos describes automatic subscriptions at $8/week after the trial prompt.",
+        "free_tier_exists": "Sophos reports the app could be used with ads; no message limit was imposed if a user waited through them.",
+        "wraps_free_tool": "Sophos says content was generated remotely and the app connected to ChatGPT through a developer backend; this does not prove the API was free or establish current behavior.",
+        "permission_count": "The report describes an app-tracking authorization prompt, but does not give a complete OS permission list or a comparable permission count."
+      },
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Historical app identity, subscription prompt, backend, and interface observations from May 2023."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/ai-chat-chatbot-ai-assistant/id1659730883",
+          "scope": "Historical App Store identifier referenced in the report; current listing could not be fetched during this check."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "sophos-2023-genie-appnation-ios",
+      "app_name": "Genie AI Chatbot (historical iOS observation)",
+      "platform": "iOS",
+      "store_identifier": "1658377526",
+      "origin_type": "historical_report",
+      "observed_at": "2023-05-17",
+      "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+      "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+      "source_checked_at": "2026-12-01",
+      "label": 1,
+      "label_rationale": "Sophos called this app fleeceware-like and documented a four-query daily limit, tracking/rating prompts, and subscription offers. The report did not establish that the trial automatically converted; this is a historical risk label, not a legal or current-status finding.",
+      "listing_text": null,
+      "listing_text_complete": false,
+      "pricing_text": "A free trial or immediate subscription offer: $7 a week (totaling $364 a year), or $70 a year.",
+      "features": {
+        "price_per_week_usd": 7.0,
+        "has_free_trial": 1,
+        "auto_converts_trial": null,
+        "free_tier_exists": 1,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "Sophos reports a $7/week option in 2023, alongside an annual option; the current App Store page has different/multiple purchase products.",
+        "has_free_trial": "Sophos reports a prompt offering trial enrollment or immediate paid subscription.",
+        "auto_converts_trial": "The source does not clearly state whether this specific trial auto-converted; left unknown.",
+        "free_tier_exists": "Sophos reports up to four queries per day without subscription; this is limited free access.",
+        "wraps_free_tool": "The report does not establish the specific underlying API path for this Genie observation. Do not infer from the product name."
+      },
+      "identity_notes": [
+        "The 2023 report links the observation to App Store ID 1658377526 and names APPNATION. The current same-ID listing is a separate 2026 snapshot; current conduct is not inferred from this 2023 label. Do not map ChatGenie Pro to this listing."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Historical behavior and price offer reported by Sophos in May 2023."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/chatbot-ai-assistant-genie/id1658377526",
+          "scope": "Current same-ID listing, fetched 2026-12-01; not evidence that the 2023 behavior continues unchanged."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "sophos-2023-ai-smith-ios",
+      "app_name": "AI Chatbot - Open Chat Writer / AI Smith (historical iOS observation)",
+      "platform": "iOS",
+      "store_identifier": "1559479889",
+      "origin_type": "historical_report",
+      "observed_at": "2023-05-17",
+      "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+      "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+      "source_checked_at": "2026-12-01",
+      "label": 1,
+      "label_rationale": "Sophos reported five messages/day without subscription, interruptions and repeated rating prompts, and stated the app used a GPT-3 API. Price/trial terms were not reported in this source excerpt; historical risk label only.",
+      "listing_text": null,
+      "listing_text_complete": false,
+      "pricing_text": null,
+      "features": {
+        "price_per_week_usd": null,
+        "has_free_trial": null,
+        "auto_converts_trial": null,
+        "free_tier_exists": 1,
+        "wraps_free_tool": 1,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": null,
+        "claims_beats_competitor": null,
+        "pricing_dark_pattern_count": null
+      },
+      "feature_evidence": {
+        "free_tier_exists": "Sophos reports five messages per day without subscription; this is limited free access.",
+        "wraps_free_tool": "Sophos states the app used a GPT-3 API. This supports API wrapping, but does not establish the API was free or the current listing's behavior."
+      },
+      "identity_notes": [
+        "The same Apple listing ID is currently titled Chat Smith: AI Chatbot & Agent and lists Chat Smith OpCo as developer. This establishes a current same-ID listing snapshot, but the name/developer/product and feature history changed; no present-day risk label is transferred."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Historical listing identity and behavior as observed by Sophos in May 2023."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/chat-smith-ai-chatbot-agent/id1559479889",
+          "scope": "Current same-ID listing fetched 2026-12-01; not used to infer historical values or current risk."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "appstore-genie-1658377526-2026-12-01",
+      "app_name": "Chatbot AI Assistant - Genie (App Store snapshot 2026-12-01)",
+      "platform": "iOS",
+      "store_identifier": "1658377526",
+      "origin_type": "observed_listing",
+      "observed_at": "2026-12-01",
+      "source_url": "https://apps.apple.com/us/app/chatbot-ai-assistant-genie/id1658377526",
+      "source_title": "Chatbot AI Assistant - Genie App Store listing",
+      "source_checked_at": "2026-12-01",
+      "label": "unknown",
+      "label_rationale": "Current listing identity and description are observed, but the 2023 Sophos report is not sufficient to assign a current-version label and the listing page alone does not establish the checkout flow.",
+      "listing_text_complete": true,
+      "listing_text": "Try the advanced AI Chatbot assistant for free and see how your AI assistant can help you with work, study, and creative projects. Use AI Chat, AI Image Generator, Web Search, and Deep Reasoning to write, create, and research better in seconds. Experience the fastest and smartest multipurpose AI tool.\n\nChatbot AI app is an advanced AI chatbot powered by the latest advancements in AI, and it serves as both a creative partner and a knowledgeable research assistant.\n\nNext-Generation AI Chat & Deep Thinking: Engage in seamless conversations with our advanced AI Chatbot that understands context and nuance. For complex queries such as coding, math, or logic puzzles, Chatbot AI uses Deep Thinking to reason through problems step by step. This ensures you receive the most accurate answers possible during your AI Chat interaction.\n\nAI Image Generator: Turn your words into masterpieces. Our AI Image Generator integrated into the AI chatbot lets you simply describe what you want to see, and Chatbot AI brings your imagination to life in seconds. Need to make some changes? Use the built-in AI Image Editor to refine your images effortlessly.\n\nAnalyze Photos with Visual Intelligence: Chatbot AI can see the world through your camera. Use the Analyze Photos feature to identify objects, translate text from images, or solve handwritten equations. The advanced Image Analysis technology of the Chatbot AI app creates a bridge between the physical and digital worlds.\n\nAnalyze Documents: Eliminate the hassle of paperwork. Upload PDFs or text files, and let Chatbot AI analyze docs for you. Our AI chatbot helps you to get instant summaries, ask questions about specific paragraphs, and extract key insights without having to read hundreds of pages.\n\nWeb Search & Deep Search: Chatbot AI is always online. Use Web Search to find the latest news, sports scores, or stock trends. When you need comprehensive research, enable Deep Search in the AI chatbot to scan multiple sources and create a detailed, fact-checked report on any topic.\n\nVoice Chat: Have real, back-and-forth conversations with Chatbot AI just like you would with a friend. Use Voice Chat to get instant, spoken responses that feel smooth and effortless. Voice Chat makes Chatbot AI the perfect assistant for when you’re on the go.\n\nKEY FEATURES OF CHATBOT AI APP\n\n- Smart AI Assistant: Get instant help from the versatile Chatbot AI Assistant, always ready to help.\n- Visual Creativity: Use the AI Image Generator and AI Image Editor suite to generate stunning images.\n- In-Depth Research: Switch between quick Web Search and extensive Deep Search for fast, live info.\n- Image & Text Analysis: Instantly analyze photos and analyze docs for quick insights using the AI chatbot.\n\nJoin millions of users who are leveling up how they work, create, and explore.\nDownload Chatbot AI Assistant today and experience the future!\n\nOur app utilizes advanced third-party AI models. We strictly comply with all intellectual property rights and have obtained all necessary permissions and licenses to use these technologies. We do not claim ownership of these models; all rights belong to their respective developers.\n\nINDEPENDENT AI APP DISCLAIMER\n\nChatbot AI integrates third-party AI technologies developed by independent providers. GPT and GPT Image are developed by OpenAI; Gemini and Nano Banana by Google; Grok and Grok Imagine by xAI; Claude by Anthropic; DeepSeek by DeepSeek; Perplexity Sonar by Perplexity AI; Kimi by Moonshot AI; GLM by Z.ai (Zhipu AI); Seedance by ByteDance; Kling by Kuaishou; and Muse Wonder by Meta. Chatbot AI does not own or develop these models and is not officially affiliated with, sponsored by, or endorsed by their respective creators. All referenced model names and trademarks belong to their respective owners.",
+      "pricing_text": "In-App Purchases: Weekly Unlimited $7.99; Weekly Unlimited Discounted $10.99; Pro Access $7.99; Pro Access $99.99; Pro Access $8.99; Genie Weekly Pro $9.99; Pro Yearly $39.99; Yearly Unlimited Discounted $99.99; Yearly Unlimited $39.99; Pro Access $12.99.",
+      "features": {
+        "price_per_week_usd": null,
+        "has_free_trial": null,
+        "auto_converts_trial": null,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": 6,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "Multiple weekly IAP products and price points are listed; no single canonical plan price is selected.",
+        "has_free_trial": "The description says ‘try ... for free,’ but does not specify a time-limited trial; left unknown.",
+        "free_tier_exists": "The App Store ‘Free’ badge does not prove an ongoing free tier; left unknown.",
+        "permission_count": "Apple privacy labels describe data practices, not an OS-permission count; left unknown.",
+        "review_sentiment_score": "The listing shows a 4.7 rating and 204K ratings; a star average is not the defined sentiment score and no consistent review sample was selected.",
+        "developer_other_app_count": "The page lists several ‘More by’ apps, but not a complete portfolio count.",
+        "days_since_last_update": "App Store version history showed version 10.7.5 as ‘6d ago’ on the 2026-12-01 check.",
+        "claims_beats_competitor": "The captured full listing has no exact competitor-comparison phrase from the extractor lexicon; this is a narrow lexical 0, not a finding that all marketing claims are substantiated."
+      },
+      "evidence": [
+        {
+          "source_url": "https://apps.apple.com/us/app/chatbot-ai-assistant-genie/id1658377526",
+          "scope": "Current listing name, developer, description, IAP products, rating count, privacy labels and version history, fetched 2026-12-01; Apple says privacy information is developer-reported and not verified by Apple."
+        },
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Separate historical 2023 evidence; not used to label the current snapshot."
+        }
+      ],
+      "pricing_text_complete": false
+    },
+    {
+      "record_id": "appstore-chat-smith-1559479889-2026-12-01",
+      "app_name": "Chat Smith: AI Chatbot & Agent (App Store snapshot 2026-12-01)",
+      "platform": "iOS",
+      "store_identifier": "1559479889",
+      "origin_type": "observed_listing",
+      "observed_at": "2026-12-01",
+      "source_url": "https://apps.apple.com/us/app/chat-smith-ai-chatbot-agent/id1559479889",
+      "source_title": "Chat Smith: AI Chatbot & Agent App Store listing",
+      "source_checked_at": "2026-12-01",
+      "label": "unknown",
+      "label_rationale": "This same App Store ID was described as AI Smith by Sophos in 2023 but now has a different name and developer. The current listing is a separate temporal observation; the historical label is not transferred.",
+      "listing_text_complete": true,
+      "listing_text": "Meet Chat Smith, your personal AI chatbot and assistant for work, study, and everyday life. Built on advanced AI models including GPT-6 Sol, GPT-5.6, GPT-5, GPT-4, GPT-4o, Claude Sonnet 5, Claude Haiku 4.5, Gemini 3, DeepSeek V4, and Grok-4.5, Chat Smith helps you write, create, research, plan, and get more done.\n\nWhether you need an AI writer, coding assistant, or deep research tool, Chat Smith brings your productivity tools together in one app.\n\nWHAT’S NEW IN CHAT SMITH?\n\n• AI Humanizer: Make AI-generated text sound natural and human. Rewrite AI content in a style that feels more like you.\n• AI Detector: Detect AI-generated and AI-assisted content. Check your writing before submitting essays, articles, or important work.\n• AI Logo Design: Create logos with an AI logo generator. Explore styles, customize designs, and bring your brand to life.\n• Calendar Smith Agent: Use an AI calendar assistant to plan events, schedule meetings, and set reminders with a simple prompt.\n\nKEY FEATURES\n\nAI IMAGE GENERATOR\nCreate standout AI images in seconds for social media, business, and creative projects. Turn prompts or photos into high-quality visuals with advanced text-to-image and image-to-image technology. Powered by OpenAI GPT-Image 2.5, Gemini Nano Banana Pro, and advanced AI image generation.\n\nAI WRITING ASSISTANT\nGenerate outlines or paragraphs with an AI essay writer, and craft stories with an AI story generator built on GPT-6, Gemini 3, Claude, DeepSeek, and Grok.\n\nDEEP RESEARCH\nGo deeper with Pro Search and Deep Research. Get accurate answers, trusted sources, and up-to-date reports powered by advanced AI reasoning.\n\nVIRTUAL ASSISTANT\nPlan tasks, organize ideas, and get things done faster with an AI assistant powered by GPT-6 Sol, GPT-5, Gemini 3, Claude, DeepSeek, and Grok.\n\nMARKETING ASSISTANT\nGenerate ad copy, SEO keywords, product names, brand taglines, and social media content. Create posts and captions for Facebook, X, and Instagram in seconds.\n\nREAL-TIME SEARCH\nPowered by GPT-6 Sol, Claude, DeepSeek V3, Grok-4, and Gemini 3, this feature gives you fast access to the latest information online, from breaking news to niche queries.\n\nEMAIL GENERATOR\nCreate polished emails in seconds for sales, announcements, promotions, and more.\n\nAI HOMEWORK HELPER\nGet homework help, study notes, quiz prep, and AI math support. Snap a photo for step-by-step guidance with AI Math Solver, powered by GPT-6, GPT-4o, and GPT-4.\n\nTEXT & VIDEO SUMMARIZER\nSummarize documents, PDFs, notes, and YouTube videos. Get key takeaways, rewrites, and translations in seconds.\n\nAI TRANSLATOR\nTranslate text, messages, and documents with fast, natural multilingual AI translation.\n\nAI KEYBOARD\nType faster with AI-powered grammar fixes, predictive typing, auto replies, and autocorrect.\n\nGRAMMAR AND SPELLING CHECKER\nFix grammar, spelling, and punctuation with AI proofreading tools.\n\nRESUME & CV BUILDER\nCreate resumes and cover letters, optimize LinkedIn profiles, and prepare interview questions with an AI resume checker.\n\nMOBILE-WEB SYNC\nUse Chat Smith on mobile and web at chatsmith.io with seamless cross-device syncing.\n\nYou can subscribe to our auto-renewing plans: weekly ($6.99), monthly ($9.99), or yearly ($49.99). After the free trial, payment is charged to your iTunes account. Subscriptions auto-renew unless canceled at least 24 hours before the end of the period. Unused trial portions are forfeited after purchase. Manage your subscription in your iTunes Account settings.",
+      "pricing_text": "You can subscribe to our auto-renewing plans: weekly ($6.99), monthly ($9.99), or yearly ($49.99). After the free trial, payment is charged to your iTunes account. Subscriptions auto-renew unless canceled at least 24 hours before the end of the period. Unused trial portions are forfeited after purchase. Manage your subscription in your iTunes Account settings.",
+      "features": {
+        "price_per_week_usd": 6.99,
+        "has_free_trial": 1,
+        "auto_converts_trial": 1,
+        "free_tier_exists": null,
+        "wraps_free_tool": null,
+        "permission_count": null,
+        "unexpected_permission_count": null,
+        "review_sentiment_score": null,
+        "developer_other_app_count": null,
+        "days_since_last_update": 20,
+        "pricing_dark_pattern_count": null,
+        "claims_beats_competitor": null
+      },
+      "feature_evidence": {
+        "price_per_week_usd": "The current App Store listing explicitly states weekly $6.99; monthly/yearly options are also listed.",
+        "has_free_trial": "The listing says payment is charged after the free trial.",
+        "auto_converts_trial": "The listing says plans auto-renew unless canceled and describes charging after the trial; this is a disclosed subscription term, not proof of a dark pattern.",
+        "free_tier_exists": "The App Store ‘Free’ badge and a free trial do not establish an ongoing free tier; left unknown.",
+        "wraps_free_tool": "The listing says it integrates third-party models, but does not establish that it resells a free public API; left unknown.",
+        "permission_count": "Apple privacy labels are data categories, not an OS-permission list; no comparable permission count is available.",
+        "review_sentiment_score": "The listing shows 4.6 stars and 167K ratings; no consistent review sample or sentiment-scoring method is available.",
+        "developer_other_app_count": "Not collected from a complete developer portfolio page.",
+        "days_since_last_update": "The listing's latest version entry is 9.261109.1 on Nov 11; using the 2026-12-01 capture date gives 20 days.",
+        "claims_beats_competitor": "The captured full listing has no exact competitor-comparison phrase from the extractor lexicon; this is a narrow lexical 0, not a finding that all marketing claims are substantiated."
+      },
+      "identity_notes": [
+        "The current App Store listing is the same numeric ID as the 2023 AI Smith listing in Sophos, but currently uses the name Chat Smith and developer Chat Smith OpCo. The relationship between old/new owners and the continuity of behavior are not inferred."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://apps.apple.com/us/app/chat-smith-ai-chatbot-agent/id1559479889",
+          "scope": "Current title, developer, description, subscription terms, ratings and version history, fetched 2026-12-01; Apple states privacy responses are developer-provided and not verified by Apple."
+        },
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "scope": "Separate historical 2023 AI Smith report at the same App Store ID; no current risk label is inferred from it."
+        }
+      ],
+      "pricing_text_complete": true
+    }
+  ]
+}
