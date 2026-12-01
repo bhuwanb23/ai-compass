@@ -1,6 +1,204 @@
 {
   "schema_version": 1,
-  "known_scams": [],
-  "known_legit": [],
-  "dark_pattern_taxonomy": []
+  "checked_at": "2026-12-01",
+  "record_semantics": {
+    "known_scams": "Historical, source-backed fleeceware-like reports only. This bucket is not a legal fraud finding or a current-status claim.",
+    "known_legit": "Official product identity confirmed only. This is not a safety, privacy, or quality certification.",
+    "dark_pattern_taxonomy": "AI Compass project-authored multi-label taxonomy; labels describe evidence-backed behaviors, not legal conclusions."
+  },
+  "known_scams": [
+    {
+      "record_id": "sophos-2023-chat-GBT-android",
+      "app_name": "Chat GBT",
+      "vendor": null,
+      "aliases": [],
+      "platform": "Android",
+      "store_identifier": "chatgpt.openai.gpt.chat",
+      "historical_status": "reported_by_Sophos_in_2023",
+      "current_status": "unknown",
+      "pattern_ids": ["DP02", "DP06", "DP07"],
+      "observed_terms_as_reported": "Sophos described a three-day trial that automatically became a $10/month subscription, or a $30 annual option, after a three-use limit. These are 2023 observations, not current prices.",
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+          "published_at": "2023-05-17",
+          "checked_at": "2026-12-01",
+          "scope": "Historical app behavior reported by Sophos X-Ops; not a current listing or current-price check."
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/sophoslabs/IoCs/master/fleeceware-chatbot-apps.csv",
+          "source_title": "Sophos X-Ops fleeceware chatbot IoC CSV",
+          "published_at": null,
+          "checked_at": "2026-12-01",
+          "scope": "Contains the package hash associated by Sophos with chatgpt.openai.gpt.chat; does not establish current app status."
+        }
+      ],
+      "notes": ["Article figure caption says the Google Play listing had been removed by the time of publication; do not infer the current status of a similarly named app."]
+    },
+    {
+      "record_id": "sophos-2023-gai-assistant-ios",
+      "app_name": "GAI Assistant",
+      "vendor": null,
+      "aliases": ["Open Chat - AI Chatbot (App Store listing name cited by Sophos)", "Ask AI Assistant (article figure caption)"],
+      "platform": "iOS",
+      "store_identifier": "1573689978",
+      "historical_status": "reported_by_Sophos_in_2023",
+      "current_status": "unknown",
+      "pattern_ids": ["DP02", "DP03", "DP06"],
+      "observed_terms_as_reported": "Sophos reported a three-day trial that converted to a $6/week subscription, a three-input daily limit, and abbreviated responses that led to an upgrade prompt. Prices and behavior are historical 2023 observations.",
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+          "published_at": "2023-05-17",
+          "checked_at": "2026-12-01",
+          "scope": "Sophos linked the iOS listing and described the app as behaving similarly to the Android app it investigated. Current identity and status are unknown."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/open-chat-ai-chatbot/id1573689978",
+          "source_title": "Open Chat - AI Chatbot (historical listing URL referenced by Sophos)",
+          "published_at": null,
+          "checked_at": "2026-12-01",
+          "scope": "URL is retained as the report's listing identifier; it is not treated as proof of a current listing."
+        }
+      ],
+      "notes": ["The article refers to a related app/developer relationship; this record preserves only the report's identity description and does not infer a current developer identity."]
+    },
+    {
+      "record_id": "sophos-2023-pocket-ai-chat-ios",
+      "app_name": "AI Chat – Chatbot AI Assistant",
+      "vendor": null,
+      "aliases": ["Pocket AI Chat", "Writing BOT Pocket AI"],
+      "platform": "iOS",
+      "store_identifier": "1659730883",
+      "historical_status": "reported_as_fleeceware_like_by_Sophos_in_2023",
+      "current_status": "unknown",
+      "pattern_ids": ["DP03", "DP06", "DP07", "DP08", "DP09"],
+      "observed_terms_as_reported": "Sophos reported a free-trial offer associated with $8/week billing, repeated prompts, a delayed close control, rating interruptions, and a tracking permission prompt. All are historical 2023 observations.",
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+          "published_at": "2023-05-17",
+          "checked_at": "2026-12-01",
+          "scope": "Sophos described the listing name, an in-app name, and the reported interface behavior in 2023. Current identity and status are unknown."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/ai-chat-chatbot-ai-assistant/id1659730883",
+          "source_title": "AI Chat Chatbot AI Assistant (historical listing URL referenced by Sophos)",
+          "published_at": null,
+          "checked_at": "2026-12-01",
+          "scope": "URL is retained as the report's listing identifier; it is not treated as proof of a current listing."
+        }
+      ],
+      "notes": ["Sophos used qualified language about fleeceware-like behavior and store-policy concerns; AI Compass does not make a legal finding."]
+    },
+    {
+      "record_id": "sophos-2023-genie-appnation-ios",
+      "app_name": "Genie AI Chatbot",
+      "vendor": "APPNATION (identified in the App Store listing linked by Sophos)",
+      "aliases": ["Chatbot AI Assistant - Genie"],
+      "platform": "iOS",
+      "store_identifier": "1658377526",
+      "historical_status": "reported_as_having_fleeceware_like_features_by_Sophos_in_2023",
+      "current_status": "unknown",
+      "pattern_ids": ["DP03", "DP06", "DP07", "DP09"],
+      "observed_terms_as_reported": "Sophos reported tracking/rating prompts during onboarding, a four-query daily free limit, and subscription offers of $7/week or $70/year. Prices and behavior are historical 2023 observations.",
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+          "published_at": "2023-05-17",
+          "checked_at": "2026-12-01",
+          "scope": "Sophos described the Genie listing and specific 2023 onboarding/price observations, while using qualified fleeceware-like wording."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/chatbot-ai-assistant-genie/id1658377526",
+          "source_title": "Chatbot AI Assistant - Genie (AppNation App Store listing URL)",
+          "published_at": null,
+          "checked_at": "2026-12-01",
+          "scope": "Listing identity reference only; does not establish current pricing or current behavior."
+        }
+      ],
+      "notes": ["Do not alias ‘ChatGenie Pro’ to this record. The exact ChatGenie Pro product identity is unresolved."]
+    },
+    {
+      "record_id": "sophos-2023-ai-smith-ios",
+      "app_name": "AI Chatbot - Open Chat Writer",
+      "vendor": null,
+      "aliases": ["AI Smith"],
+      "platform": "iOS",
+      "store_identifier": "1559479889",
+      "historical_status": "reported_as_fleeceware_like_by_Sophos_in_2023",
+      "current_status": "unknown",
+      "pattern_ids": ["DP06", "DP07", "DP08"],
+      "observed_terms_as_reported": "Sophos reported a five-message daily limit without a subscription, interrupted use with ads/subscription screens, and frequent rating requests. No current price is recorded.",
+      "evidence": [
+        {
+          "source_url": "https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash",
+          "source_title": "‘FleeceGPT’ mobile apps target AI-curious to rake in cash",
+          "published_at": "2023-05-17",
+          "checked_at": "2026-12-01",
+          "scope": "Sophos documented the listing name, in-app name, and behavior in 2023; current identity and status are unknown."
+        },
+        {
+          "source_url": "https://apps.apple.com/us/app/ai-chatbot-open-chat-writer/id1559479889",
+          "source_title": "AI Chatbot - Open Chat Writer (historical listing URL referenced by Sophos)",
+          "published_at": null,
+          "checked_at": "2026-12-01",
+          "scope": "URL is retained as the report's listing identifier; it is not treated as proof of a current listing."
+        }
+      ],
+      "notes": ["Sophos described fleeceware-like behavior; this is a dated third-party report, not a present-day legal or safety verdict."]
+    }
+  ],
+  "known_legit": [
+    {"product_id":"openai-chatgpt","product_name":"ChatGPT","vendor":"OpenAI","aliases":[],"official_source_url":"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance","source_title":"How your data is used to improve model performance","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Product identity/source confirmed. Not a safety, privacy, or quality certification."},
+    {"product_id":"anthropic-claude","product_name":"Claude","vendor":"Anthropic","aliases":[],"official_source_url":"https://privacy.claude.com/en/articles/10023555-how-do-you-use-personal-data-in-model-training","source_title":"How Do You Use Personal Data in Model Training?","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Product identity/source confirmed. Plan-specific privacy claims are in privacy_db.json."},
+    {"product_id":"microsoft-copilot-personal","product_name":"Microsoft Copilot","vendor":"Microsoft","aliases":[],"official_source_url":"https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history","source_title":"Microsoft Copilot activity history","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Personal-account app surface. Do not conflate with work/school or every Microsoft 365 Copilot surface."},
+    {"product_id":"github-copilot","product_name":"GitHub Copilot","vendor":"GitHub","aliases":[],"official_source_url":"https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies","source_title":"Managing GitHub Copilot policies as an individual subscriber","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; training settings vary by plan."},
+    {"product_id":"perplexity","product_name":"Perplexity","vendor":"Perplexity AI","aliases":[],"official_source_url":"https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity","source_title":"Data Collection at Perplexity","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; plan and settings matter."},
+    {"product_id":"cursor","product_name":"Cursor","vendor":"Anysphere","aliases":[],"official_source_url":"https://cursor.com/data-use","source_title":"Cursor Data Use & Privacy Overview","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official data-use page currently includes a Grok Build rebrand notice; verify product branding/surface before display."},
+    {"product_id":"mistral-vibe","product_name":"Mistral Vibe","vendor":"Mistral AI","aliases":["Le Chat (previous product name)"],"official_source_url":"https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe","source_title":"Le Chat is now Vibe","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official help page confirms Le Chat is now Vibe; plan-specific privacy facts are recorded separately."},
+    {"product_id":"duckduckgo-duck-ai","product_name":"Duck.ai","vendor":"DuckDuckGo","aliases":[],"official_source_url":"https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy","source_title":"How does Duck.ai protect my privacy?","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Duck.ai product surface only; not a general claim about third-party models used elsewhere."},
+    {"product_id":"poe","product_name":"Poe","vendor":"Quora","aliases":[],"official_source_url":"https://poe.com/pages/privacy-center","source_title":"Poe Privacy Center","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; bot-level privacy-shield settings vary."},
+    {"product_id":"brave-leo","product_name":"Brave Leo","vendor":"Brave Software","aliases":[],"official_source_url":"https://brave.com/privacy/browser/","source_title":"Brave Browser Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Browser assistant surface; feedback and local history have separate handling."},
+    {"product_id":"notion-ai","product_name":"Notion AI","vendor":"Notion Labs","aliases":[],"official_source_url":"https://www.notion.com/help/notion-ai-security-practices","source_title":"Notion AI security & privacy practices","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; retention differs by plan/model."},
+    {"product_id":"grammarly","product_name":"Grammarly","vendor":"Grammarly, Inc.","aliases":[],"official_source_url":"https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control","source_title":"Product Improvement and Training Control","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; account type and settings matter."},
+    {"product_id":"zoom-ai-companion","product_name":"Zoom AI Companion","vendor":"Zoom Communications","aliases":[],"official_source_url":"https://www.zoom.com/en/ai-assistant/solutions/","source_title":"Zoom AI Assistant solutions","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product surface confirmed; no-training statement does not mean no processing or retention."},
+    {"product_id":"elevenlabs","product_name":"ElevenLabs","vendor":"ElevenLabs","aliases":[],"official_source_url":"https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models","source_title":"Is my data used to improve ElevenLabs’ AI models?","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; data-use controls and Enterprise defaults differ."},
+    {"product_id":"adobe-firefly","product_name":"Adobe Firefly","vendor":"Adobe","aliases":[],"official_source_url":"https://www.adobe.com/ai/overview/firefly/gen-ai-approach.html","source_title":"Approach to generative AI with Adobe Firefly","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Firefly-specific claims must not be generalized to all Adobe services."},
+    {"product_id":"midjourney","product_name":"Midjourney","vendor":"Midjourney, Inc.","aliases":[],"official_source_url":"https://docs.midjourney.com/hc/en-us/articles/48067080311309-Public-Summary-of-Training-Content","source_title":"Public Summary of Training Content","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official product/policy source confirmed; training and privacy claims are scoped to the model family/page."},
+    {"product_id":"deepseek","product_name":"DeepSeek","vendor":"DeepSeek","aliases":[],"official_source_url":"https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html","source_title":"DeepSeek Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Official policy URL confirmed; the policy applies to its defined service scope."},
+    {"product_id":"pi-inflection","product_name":"Pi","vendor":"Inflection AI","aliases":[],"official_source_url":"https://inflection.ai/privacy-policy","source_title":"Inflection AI Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Pi-specific retention and model-training statements require the scope noted in privacy_db.json."},
+    {"product_id":"you-com","product_name":"You.com","vendor":"SuSea, Inc.","aliases":[],"official_source_url":"https://you.com/privacy","source_title":"You.com Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Paid/enterprise terms may override the general policy; see privacy profile notes."},
+    {"product_id":"character-ai","product_name":"Character.AI","vendor":"Character Technologies, Inc.","aliases":[],"official_source_url":"https://character.ai/privacy","source_title":"Character.AI Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Policy mentions service/model development; whether current consumer chats are used for training remains unresolved in the evidence reviewed."},
+    {"product_id":"replika","product_name":"Replika","vendor":"Luka, Inc.","aliases":[],"official_source_url":"https://replika.com/legal/privacy/en","source_title":"Replika Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Personalization/learning language is not treated as proof of foundation-model training."},
+    {"product_id":"canva-ai","product_name":"Canva AI","vendor":"Canva Pty Ltd.","aliases":[],"official_source_url":"https://www.canva.com/policies/privacy-policy/","source_title":"Canva Privacy Policy","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"General privacy policy confirms the product/service; AI-specific training behavior is not concluded from this page alone."},
+    {"product_id":"otter-ai-chat","product_name":"Otter AI Chat","vendor":"Otter.ai","aliases":[],"official_source_url":"https://help.otter.ai/hc/en-us/articles/17016733191703-Otter-AI-Chat-FAQs","source_title":"Otter AI Chat FAQs","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"AI Chat FAQ scope; distinguish Otter storage from third-party provider retention."},
+    {"product_id":"runway-enterprise","product_name":"Runway (Enterprise surface)","vendor":"Runway AI, Inc.","aliases":[],"official_source_url":"https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-party-Models-in-Runway","source_title":"Enterprise FAQ: Third-party Models in Runway","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"This source covers Enterprise customer content; do not generalize to consumer plans."},
+    {"product_id":"jasper-enterprise","product_name":"Jasper (SaaS agreement surface)","vendor":"Jasper AI, Inc.","aliases":[],"official_source_url":"https://www.jasper.ai/legal/saas-agreement","source_title":"Jasper SaaS Agreement","checked_at":"2026-12-01","identity_status":"official_product_confirmed","risk_status":"not_assessed","notes":"Contractual customer-property terms; not necessarily every consumer product or account type."}
+  ],
+  "identity_notes": [
+    {
+      "query": "ChatGenie Pro",
+      "status": "unresolved",
+      "do_not_alias_to": ["sophos-2023-genie-appnation-ios"],
+      "basis": "Searches in this conversation identified multiple distinct products and one separate in-app-purchase label; no reliable evidence establishes that ChatGenie Pro is AppNation's Genie.",
+      "checked_at": "2026-12-01"
+    }
+  ],
+  "dark_pattern_taxonomy": [
+    {"id":"DP01","label":"hidden_information","definition":"Material subscription, trial, renewal, or price terms are present but materially obscured or difficult to notice.","minimum_evidence":"Dated screen/listing copy showing the terms and their presentation; missing information alone is insufficient.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP02","label":"forced_continuity","definition":"A free/discounted trial or initial offer rolls into recurring billing without a sufficiently salient transition/charge disclosure.","minimum_evidence":"Dated trial and renewal terms or direct UI observation; a clearly disclosed auto-renewing trial alone is insufficient.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP03","label":"drip_or_obscured_pricing","definition":"The displayed price or fee structure makes the likely total cost difficult to understand.","minimum_evidence":"Dated price presentation and billing interval; weekly billing alone is not proof of a dark pattern.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP04","label":"cancellation_obstruction","definition":"Cancellation is hidden, confusing, or needlessly difficult relative to signup.","minimum_evidence":"Dated cancellation flow or reliable report describing the observed steps.","source_basis":["DARKFLEECE subscription UI concepts"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue"]},
+    {"id":"DP05","label":"false_urgency","definition":"A countdown, scarcity, or limited-time claim creates urgency that is false or unsupported.","minimum_evidence":"Evidence the specific urgency claim is fabricated, resets, or is otherwise misleading; urgency wording alone is insufficient.","source_basis":["AI Compass project-authored taxonomy inspired by deceptive UI research"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue"]},
+    {"id":"DP06","label":"interface_interference","definition":"Layout, control styling, or interaction design steers users toward an unwanted choice or makes decline/close actions materially harder.","minimum_evidence":"Screenshot/video or reliable dated report of the actual interface.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP07","label":"nagging","definition":"Repeated prompts interrupt normal use to push subscription, permissions, reviews, or another action.","minimum_evidence":"Direct observation or dated report documenting repetition and context.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP08","label":"coerced_action","definition":"An unrelated action such as rating/reviewing or subscribing is pressured or required to access ordinary functionality.","minimum_evidence":"Direct observation or dated evidence that the action gates or interrupts access.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP09","label":"privacy_choice_manipulation","definition":"Consent, tracking, or privacy controls materially nudge users toward broader data use or make refusal difficult.","minimum_evidence":"The relevant consent UI/settings and choice architecture; a permission request alone is insufficient.","source_basis":["AI Compass project-authored taxonomy inspired by deceptive UI research","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {"id":"DP10","label":"deceptive_social_proof","definition":"Reviews, ratings, testimonials, or popularity indicators are fabricated, manipulated, or presented deceptively.","minimum_evidence":"Evidence of fabrication/manipulation; a high rating or suspicious-looking review pattern alone is insufficient.","source_basis":["Sophos X-Ops historical reports","AI Compass project-authored taxonomy"],"source_urls":["https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]}
+  ]
 }
