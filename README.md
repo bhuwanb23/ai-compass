@@ -6,7 +6,7 @@ AI Compass is a consumer-facing first-pass guide for evaluating AI apps, tools, 
 
 ## Project status
 
-The product and architecture are documented. **Phase 0 bootstrap is in progress**; a successful file scaffold does not imply the Python/Rust/Node environments have all been installed or that later phases are implemented.
+**Phase 0 bootstrap is complete in this workspace.** The monorepo, Python/Node/Rust development environments, config scaffolds, health endpoint, and frontend skeleton have been smoke-tested. Later product phases are not implemented yet; no real LLM key is included.
 
 ## Repository layout
 
@@ -66,5 +66,6 @@ Never commit real `.env` files, API keys, or credentials. Commit only `backend/.
 - [Technical Architecture](docs/ARCHITECTURE.md)
 - [Research, Competition & Judging Notes](docs/RESEARCH_AND_JUDGING.md)
 - [Build & Decision Tracker](docs/BUILD_TRACKER.md)
+- [Phase 0 Bootstrap Notes](docs/PHASE0_NOTES.md)
 
 Research claims, sample apps, sample prices/privacy values, API behavior, cost claims, and score estimates in the project notes require source/date verification before they are presented as facts.

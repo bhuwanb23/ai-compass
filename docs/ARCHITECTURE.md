@@ -2,8 +2,9 @@
 
 **Architecture version:** Proposed full-stack architecture  
 **Added:** 2026-12-01  
-**Status:** Design proposal from the supplied notes; no implementation, benchmark, dependency installation, or deployment was reported.  
-**Scope note:** This stack proposal supersedes the earlier Streamlit/Gradio suggestion as the latest architecture direction. It does **not** automatically move comparison, trending, or the Technical ↔ Plain Language toggle from future work into the MVP.
+**Status:** Full-stack architecture proposal plus verified Phase 0 scaffold; product features are not yet implemented.
+
+**Scope note:** This proposal supersedes the earlier Streamlit/Gradio suggestion. The latest Master Build Plan explicitly schedules comparison, a trending feed, and the Technical ↔ Plain Language toggle; the original v2 product spec had treated them as future work. The weekly digest details remain unclear.
 
 ## 1. Architecture at a glance
 
@@ -40,16 +41,16 @@ Python API — FastAPI + Uvicorn + Pydantic
 
 ## 2. Product scope alignment
 
-The supplied architecture depicts three screens and four API routes. Earlier v2 scope marked some of those capabilities as future work. Keep those status distinctions until the team explicitly changes the MVP:
+The supplied architecture depicts three screens and four API routes. The later Master Build Plan explicitly schedules several capabilities that the earlier v2 product spec called future work. They are now **planned**, not implemented; the expanded scope still needs a realistic time/cutline review:
 
-| Capability | Earlier v2 status | In this architecture proposal | Scope decision needed? |
+| Capability | Earlier v2 status | Latest master-plan status | Planned item |
 |---|---|---|---|
-| Single query → verdict | MVP | Home and verdict screens; `/api/verdict` | No, this is the core. |
-| Benchmark trend/chart | MVP only where data is available | Mini chart on verdict page | Confirm chart is feasible with validated history. |
-| X-vs-Y comparison | Future | Third screen and `/api/compare` | **Yes** — do not promise as MVP unless implemented. |
-| Weekly/trending feed | Future | Home feed and `/api/trending` | **Yes** — this appears in the architecture mockup but is still roadmap scope. |
-| Technical ↔ Plain Language toggle | Future | Displayed on verdict mockup and response contract | **Yes** — generating two strings is not the same as shipping the toggle. |
-| Rust text scorer | Newly proposed | Included in backend flow | **Yes** — justify with measured benefit or defer. |
+| Single query → verdict | MVP | Planned core | Home/verdict screens; `/api/verdict`. |
+| Benchmark trend/chart | MVP only where data is available | Planned, data-dependent | Mini chart on verdict page. |
+| X-vs-Y comparison | Future | Planned | `/api/compare`, Screen 3 (Phases 4.4 and 5.6). |
+| Basic trending feed | Future | Planned | `/api/trending`, Home feed (Phases 4.5 and 5.4); a full weekly digest is not specified. |
+| Technical ↔ Plain Language toggle | Future | Planned | Backend explanations and verdict UI (Phases 4.6 and 5.5). |
+| Rust text scorer | Newly proposed | Planned | Phase 2 module, then Phase 4.7 integration; keep only if useful and buildable. |
 
 The sample tool names, scores, prices, ranks, and privacy statements in the screen mockups are illustrative, not verified product findings.
 
@@ -73,9 +74,9 @@ The notes cite “Shadcn Admin by satnaing,” a star count, and several version
 
 ### Proposed screens
 
-1. **Home / verdict input:** brand/header, one input (“type a name, paste a link”), Check It action, sample queries, and an optional “Trending This Week” feed. The feed is roadmap scope unless explicitly promoted.
-2. **Verdict card:** verdict badge, risk score bar, evidence-backed reasons, safer alternative, privacy card, benchmark chart, and possibly a Technical ↔ Plain Language control. The mock `ChatGenie Pro` score of 87 and related details are placeholders.
-3. **Comparison view:** side-by-side trust, benchmark, free-tier, privacy, and best-for fields. The supplied ChatGPT/Claude/Gemini ELO and privacy cells are mock values; verify every cell before use. Comparison is future work in the earlier MVP plan.
+1. **Home / verdict input:** brand/header, one input (“type a name, paste a link”), Check It action, sample queries, Cmd+K, and a trending feed. The latest Master Build Plan schedules the feed; the data source/refresh rules still need definition.
+2. **Verdict card:** verdict badge, risk score bar, evidence-backed reasons, safer alternative, privacy card, benchmark chart, and the planned Technical ↔ Plain Language control. The mock `ChatGenie Pro` score of 87 and related details are placeholders.
+3. **Comparison view:** side-by-side trust, benchmark, free-tier, privacy, and best-for fields. The supplied ChatGPT/Claude/Gemini ELO and privacy cells are mock values; verify every cell before use. Comparison is scheduled in the latest build plan but is not implemented.
 
 ### Proposed shadcn/ui components
 
@@ -132,11 +133,11 @@ This is a contract sketch, not a validated schema. Add evidence references, chec
 
 #### `POST /api/compare`
 
-Request: `{"tools":["ChatGPT","Claude","Gemini"]}`. Response: a list of comparable product records. Roadmap endpoint unless comparison is explicitly in MVP.
+Request: `{"tools":["ChatGPT","Claude","Gemini"]}`. Response: a list of comparable product records. Scheduled in Master Build Plan Phase 4.4; endpoint remains a placeholder until implemented.
 
 #### `GET /api/trending`
 
-Proposed response groups: `new_models`, `new_scams`, and `rank_changes`. No trusted data source or refresh pipeline for new scam apps is specified yet; treat as roadmap.
+Proposed response groups: `new_models`, `new_scams`, and `rank_changes`. The basic trending endpoint/feed is scheduled in Master Build Plan Phase 4.5; no trusted data source or refresh pipeline for `new_scams` is specified yet.
 
 #### `GET /api/health`
 

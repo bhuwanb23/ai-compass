@@ -2,7 +2,9 @@
 
 **Spec version:** v2  
 **Updated:** 2026-12-01  
-**Status:** Product concept and proposed MVP documented; implementation details/results have not been reported.
+**Status:** Product concept and v2 scope documented; Phase 0 scaffold now exists in this repository.
+
+**Scope reconciliation:** The newer [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md) promotes the comparison endpoint/view, trending feed, and plain/technical explanation toggle into planned work. They are not implemented yet. The full weekly Signal-vs-Noise digest, browser extension, screenshot input, and multilingual output remain roadmap items unless the plan changes.
 
 ## 1. Product definition
 
@@ -37,7 +39,7 @@ Give a user a useful first-pass assessment in one interaction. Combine evidence 
 
 ### Input
 
-One text field: **“What AI tool did you hear about?”** It can contain an app, model, tool, or—if supported—a comparison request. The MVP is primarily a single-product lookup; multi-product comparison is roadmap scope.
+One text field: **“What AI tool did you hear about?”** It can contain an app, model, tool, or a comparison request. The latest Master Build Plan schedules both the single-product verdict and multi-tool comparison; comparison is planned but not implemented.
 
 ### Verdict card
 
@@ -134,9 +136,9 @@ The supplied brief uses “ChatGenie Pro” as a mock example: **AVOID**, a risk
 
 Show each specific signal and how it affects the user; do not assert a pattern that has not been observed.
 
-#### 3.6 “What’s Actually New This Week” Signal vs. Noise digest — future work
+#### 3.6 Trending feed and weekly Signal vs. Noise digest
 
-A proactive weekly digest comparing major announcements with model additions or benchmark changes. The supplied examples—such as a model moving from #4 to #2 on coding benchmarks, a company announcement with no benchmark data, or new apps claiming to use a popular model—are illustrative copy, not verified events. This is not part of the MVP.
+The latest Master Build Plan schedules a basic trending feed and `GET /api/trending` (Phases 4.5 and 5.4). A proactive weekly digest comparing major announcements with model additions or benchmark changes remains underspecified. The supplied examples—such as a model moving from #4 to #2 on coding benchmarks, a company announcement with no benchmark data, or new apps claiming to use a popular model—are illustrative copy, not verified events.
 
 ### Layer 3 — User Experience
 
@@ -144,13 +146,13 @@ A proactive weekly digest comparing major announcements with model additions or 
 
 One uncluttered screen, one query field, and a compact result card with a clear traffic-light verdict. Keep the explanation to a few short sentences and prioritize evidence over a wall of generated text.
 
-#### 3.8 Comparison mode — future work
+#### 3.8 Comparison mode — planned in the Master Build Plan
 
-“ChatGPT vs Claude vs Gemini” side-by-side comparison for trust, benchmark rank, free access, privacy, and best-fit use case. The sample values in the supplied brief (including ranks and data-training statements) are illustrative and require current verification.
+“ChatGPT vs Claude vs Gemini” side-by-side comparison for trust, benchmark rank, free access, privacy, and best-fit use case. The latest plan schedules `POST /api/compare` and the comparison screen (Phases 4.4 and 5.6); this feature is planned, not implemented. Sample values in the supplied brief are illustrative and require current verification.
 
-#### 3.9 Technical ↔ Plain Language toggle — future work
+#### 3.9 Technical ↔ Plain Language toggle — planned in the Master Build Plan
 
-The brief proposes a dual explanation, for example a technical score/features view versus a beginner-friendly explanation. This feature is listed as future work in the v2 build plan, despite being described in the UX concept.
+The plan schedules plain and technical explanations in the backend and a toggle on the verdict screen (Phases 4.6 and 5.5). This is planned, not implemented; generated explanations must remain grounded in retrieved evidence.
 
 #### 3.10 Additional future work
 
@@ -168,11 +170,11 @@ The brief proposes a dual explanation, for example a technical score/features vi
 | 4 | Privacy risk scanner | MVP | Curated JSON; policies need dated sources. |
 | 5 | Wrapper detector | MVP | Similarity and pricing signals; qualified wording. |
 | 6 | “Before You Pay” alerts | MVP | Rule-based, only for observed/documented signals. |
-| 7 | Weekly Signal vs. Noise digest | Future | Not in MVP. |
+| 7 | Basic trending feed / endpoint | Planned in master plan | Phases 4.5 and 5.4; a full weekly digest is not yet specified. |
 | 8 | Trust verdict card | MVP | Main user-facing synthesis. |
 | 9 | Safer-alternative recommender | MVP | Curated mapping and/or semantic matching. |
-| 10 | X-vs-Y comparison mode | Future | Not in MVP. |
-| 11 | Technical ↔ Plain Language toggle | Future | Not in MVP. |
+| 10 | X-vs-Y comparison mode | Planned in master plan | Phases 4.4 and 5.6; not implemented. |
+| 11 | Technical ↔ Plain Language toggle | Planned in master plan | Phases 4.6 and 5.5; not implemented. |
 | 12 | Screenshot/ad input | Future | Vision model proposed in brief. |
 | 13 | Multilingual output | Future | Hindi, Tamil, and other languages proposed. |
 | 14 | Browser extension | Future | Distribution idea only. |
@@ -198,7 +200,7 @@ Possible signal sources:
 - Benchmark history for model queries.
 - Curated alternative mappings or semantic similarity.
 
-The LLM, if used, should be an explanation layer grounded in these inputs—not the only decision-maker. Do not allow it to invent a privacy policy, price, permission, ranking, or source. The new architecture also depicts comparison, trending, and a technical-explanation view; those remain future work under the v2 product scope unless explicitly promoted.
+The LLM, if used, should be an explanation layer grounded in these inputs—not the only decision-maker. Do not allow it to invent a privacy policy, price, permission, ranking, or source. The newer Master Build Plan promotes comparison, a trending feed, and the technical/plain-language explanation toggle into planned phases; implementation is still pending, and the full weekly digest remains underspecified.
 
 ## 6. Proposed record shapes (not final schemas)
 

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import './App.css'
 
 function App() {
@@ -9,6 +10,7 @@ function App() {
         <h1>AI Compass</h1>
         <p className="lede">The project scaffold is ready for the next build phases.</p>
         <p className="muted">The verdict, trust signals, and comparison experience will be added in later phases.</p>
+        <Button variant="outline" disabled>Bootstrap complete · Phase 1 next</Button>
       </section>
     </main>
   )

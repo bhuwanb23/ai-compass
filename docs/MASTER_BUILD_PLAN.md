@@ -1,20 +1,31 @@
 # 🧭 AI Compass — Master Build Plan
 
-**Status:** Execution plan  
-**Scope:** Phase 0 through Phase 9  
-**Tracking note:** Checkboxes are left open until work is verified. Phase 0 is the current focus; later phases are not implied to be implemented.
+**Status:** Phase 0 complete in the current workspace; Phases 1–9 not started.
+
+**Scope:** Phase 0 through Phase 9
+
+**Tracking note:** Checkboxes are marked only where a scaffold, command, or smoke test confirms the result. No real API credentials are included.
 
 ---
 
 ## Phase 0 — Project Bootstrap
 
-- [ ] **0.1** Monorepo folder structure creation.
-- [ ] **0.2** Git init + `.gitignore` + branch strategy.
-- [ ] **0.3** Python virtual environment + `requirements.txt`.
-- [ ] **0.4** Node environment + `package.json`.
-- [ ] **0.5** Rust + maturin toolchain setup.
-- [ ] **0.6** `.env` setup (API keys, secrets).
-- [ ] **0.7** Shared constants / config file (tool names, thresholds).
+- [x] **0.1** Monorepo folder structure creation — `ai-compass/` scaffold created.
+- [x] **0.2** Git init + `.gitignore` + branch strategy — `main` and `dev` branches; bootstrap commit created.
+- [x] **0.3** Python virtual environment + `requirements.txt` — Python 3.11.18 venv, dependency install, imports, and `requirements.lock` verified.
+- [x] **0.4** Node environment + `package.json` — Vite/React dependencies and shadcn/ui initialized; build passes.
+- [x] **0.5** Rust + maturin toolchain setup — stable Rust and maturin build/import smoke test passed in this workspace.
+- [x] **0.6** `.env` setup — example files and local blank env copies are in place; no real API key was supplied or saved.
+- [x] **0.7** Shared constants / config file (tool names, thresholds) — backend/frontend values scaffolded and import-tested.
+
+### Phase 0 verification (2026-12-01)
+
+- Python 3.11.18 environment installed through `uv`; requirements installed and Python imports passed.
+- Node 20.20.2 / npm 10.8.2; Vite 8.4.0 production build passed. Oxlint reports one non-blocking Fast Refresh warning in the generated shadcn button component.
+- Rust 1.100.1 / Cargo 1.100.1 and maturin 1.16.0; `maturin develop` compiled the PyO3 module and Python import/call smoke tests passed. Functions intentionally return placeholders until Phase 2.
+- FastAPI `GET /api/health` returned HTTP 200 directly and through the Vite `/api` proxy.
+- `trust_db.json` and `privacy_db.json` parse as valid JSON.
+- Rust/Python toolchains and virtual environments are local development tools, not committed repository contents; recreate them on another machine using this README.
 
 ## Phase 1 — Data Layer
 
