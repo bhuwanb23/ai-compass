@@ -1,5 +1,49 @@
-"""Comparison endpoint placeholder; see Master Build Plan Phase 4.4."""
+"""Name-only Trust DB comparison; deliberately no classifier or signal score."""
+from __future__ import annotations
 
-from fastapi import APIRouter
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
+
+from ..utils.trust_db_loader import find_trust_match, public_trust_match
 
 router = APIRouter(tags=["compare"])
+
+
+class CompareRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, populate_by_name=True)
+
+    app_names: list[str] = Field(
+        min_length=2,
+        max_length=3,
+        validation_alias=AliasChoices("app_names", "tools", "names"),
+    )
+
+    @field_validator("app_names")
+    @classmethod
+    def validate_names(cls, names: list[str]) -> list[str]:
+        cleaned = [name.strip() for name in names]
+        if any(not name for name in cleaned):
+            raise ValueError("app_names cannot contain blank values")
+        if any(len(name) > 200 for name in cleaned):
+            raise ValueError("app names must be 200 characters or fewer")
+        if len({name.casefold() for name in cleaned}) != len(cleaned):
+            raise ValueError("app_names must be distinct")
+        return cleaned
+
+
+@router.post("/compare")
+def compare_apps(payload: CompareRequest, request: Request) -> dict[str, Any]:
+    """Look up two or three names independently in the Trust DB."""
+    trust_db = getattr(request.app.state, "trust_db", None)
+    if not isinstance(trust_db, dict):
+        raise HTTPException(status_code=500, detail="Trust DB is not loaded")
+    results = []
+    for name in payload.app_names:
+        match = find_trust_match(name, trust_db)
+        results.append({"query": name, "trust_db_match": public_trust_match(match)})
+    return {
+        "results": results,
+        "scope": "Trust DB name/alias lookup only; no Rust signals or classifier score computed.",
+    }

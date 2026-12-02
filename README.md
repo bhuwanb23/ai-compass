@@ -6,7 +6,7 @@ AI Compass is a consumer-facing first-pass guide for evaluating AI apps, tools, 
 
 ## Project status
 
-**Phase 0 bootstrap is complete in this workspace.** The monorepo, Python/Node/Rust development environments, config scaffolds, health endpoint, and frontend skeleton have been smoke-tested. Later product phases are not implemented yet; no real LLM key is included.
+**The evidence-first Phase 4 backend prototype is implemented and tested.** Phase 1 contains 20 evidence observations but 0 complete binary-labeled training rows. Phase 2's Rust heuristics are implemented; Phase 3 is closed without training. The API exposes Trust DB matches, separate heuristic review signals, comparison, trending, and optional Gemini explanations. Classifier training and wrapper detection remain unimplemented, and no real LLM key is included.
 
 ## Repository layout
 
@@ -29,7 +29,7 @@ cp .env.example .env            # Add a real LLM key only if/when needed
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The bootstrap health route is at `http://127.0.0.1:8000/api/health` when running locally. The backend virtual environment is ignored by Git.
+The health route is at `http://127.0.0.1:8000/api/health` when running locally. The API also provides `POST /api/verdict`, `POST /api/compare`, and `GET /api/trending`; interactive documentation is at `/docs`. Startup fails if the Trust DB is absent or invalid. The backend virtual environment is ignored by Git.
 
 ### Frontend
 
@@ -53,7 +53,7 @@ cd ../backend
 python -c "import compass_core; print('compass_core loaded')"
 ```
 
-The Rust functions are Phase 0 placeholders. Their real scoring logic belongs to Phase 2.
+The Rust extension exposes three heuristic functions: buzzword density, pricing-text review prompts, and permission review ratio. Build it with `maturin develop` to enable these separate API signals. They are not probabilities or findings; when the extension is unavailable the API degrades to Trust DB evidence and marks supplied-input signals unavailable.
 
 ## Secrets and environment files
 

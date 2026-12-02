@@ -4,7 +4,7 @@
 
 **Workspace repository:** `/home/user/ai-compass`
 
-**Current focus:** Phase 1 evidence collection. The sidecar has 20 observations (11 historically scoped positive labels from three source groups—five Sophos cases, five observations from one academic AI-companion audit, and one Australian JustAnswer web-intake outcome—plus 8 current app unknowns and 1 separate U.S. FTC complaint unknown; no `0` labels). The user-approved scope includes chatbot-driven web purchase/intake funnels for non-AI services as separate surfaces. Current U.S. App Store and official price-card evidence has been captured for Claude, ChatGPT, Gemini, Copilot, and Perplexity. The complete-case training CSV is header-only (0 eligible rows), so model training/evaluation has not started.
+**Current focus:** Phase 4 evidence-first backend prototype. Phase 3 is closed without model training: the 20-observation sidecar remains evidence only (11 historically scoped positive labels, 9 unknowns, 0 negatives), and the complete-case training CSV has 0 eligible rows. The Phase 4 API exposes Trust DB identity/historical records and separate Rust review signals; classifier and wrapper detection remain unimplemented. Current U.S. App Store and official price-card evidence is preserved for Claude, ChatGPT, Gemini, Copilot, and Perplexity.
 
 ## Phase 0 status
 
@@ -33,7 +33,7 @@
 ## Important setup decisions
 
 - `pydantic-settings` is included because the shared settings module imports it; duplicate `httpx` was removed from the supplied requirements list.
-- Backend risk thresholds use probabilities from 0.0–1.0. The frontend displays equivalent percentages (for example, 0.65 → 65/100). Canonical API verdict values are `legit`, `caution`, and `avoid`.
+- Earlier scaffold thresholds and labels (`legit`, `caution`, `avoid`) are not used by the Phase 4 verdict API. `overall_assessment.value` is qualitative only: `documented_risk`, `documented_legitimate`, `signals_only`, or `insufficient_evidence`; no combined score or probability is returned.
 - Frontend requests use relative `/api` URLs so Vite can proxy them to the backend; the browser does not call localhost directly.
 - The sample `.env` files contain blank credentials. Configure a real key locally only if/when the LLM phase is reached.
 - The initial maturin build exposed that `python-source = "."` expected a Python package directory; that setting was removed from the extension-only Rust project, after which the build passed.
@@ -52,7 +52,7 @@
 | Canonical training matrix | Specified; partial data | 14 model features + `app_name`/`label` (16 columns); evidence/provenance stays in a sidecar. See [`PHASE1_TRAINING_DATA.md`](PHASE1_TRAINING_DATA.md). |
 | Evidence-backed seed | Partial, not trainable | `phase1_observations.json` has 20 records (11 historical positive labels from three source groups: 5 Sophos observations, 5 AI-companion audit observations, and 1 Australian JustAnswer web-intake outcome; 8 current unknown snapshots and 1 U.S. FTC complaint retained unknown); no negative class. The five audit rows share one study group and are not independent sources. The complete-case `ai_compass_training_seed.csv` has 0 data rows because all positive vectors are incomplete and unknowns are excluded. Three adjacent/cross-domain/security leads remain separate. Rust features/prompts and binary-label source-group IDs are saved in the score sidecar. |
 | Feature extraction | Implemented, preliminary | `backend/train/feature_extractor.py` computes derived values from complete listing/pricing text. Unknown-label and incomplete-feature records stay in the sidecar/scores output with blockers and are excluded from the training CSV; no imputation. |
-| Validation | Passed for fixture and seed consistency | `backend/train/validate_phase1_data.py` checks the synthetic fixture; `backend/train/validate_training_seed.py` checks unique observations, exact/day-or-month observation dates, required source-group IDs for binary labels, the 14-feature/16-column contract, complete-case CSV/score alignment, no blank training features, and unlabeled risk leads. Latest run: 31 Python tests passed; neither validator trains a model. |
+| Validation | Passed for fixture and seed consistency | `backend/train/validate_phase1_data.py` checks the synthetic fixture; `backend/train/validate_training_seed.py` checks unique observations, exact/day-or-month observation dates, required source-group IDs for binary labels, the 14-feature/16-column contract, complete-case CSV/score alignment, no blank training features, and unlabeled risk leads. Both validators pass; 37 targeted Phase 1 Python tests passed at Phase 1 closure. The current full backend test suite has 51 passes; neither validator trains a model. |
 | Real labeled classifier dataset | Not complete | The broader evidence-backed collection target remains 35–45 total observations; the minimum 12 positives + 12 negatives is 24 complete rows, not 30. Independent positive evidence and defensible negative controls are needed; official identity or zero Rust prompts alone are not labels. No classifier is trained. |
 
 ### Phase 1 scope decisions and next work
@@ -76,10 +76,38 @@
 | Pricing text signals | Implemented | Eight cautious review prompts; phrases do not establish deception. |
 | Permission review ratio | Implemented | Category baseline, normalized/deduplicated names, contextual flags; not a security verdict. |
 | Verification | Passed | `cargo fmt --check`; `cargo test` (9 passed); `maturin develop`; Rust-extension tests (9 passed); feature-extractor tests (7 passed); optimized release build and `git diff --check` passed after the phrase-coverage update. |
-| Calibration/integration | Outstanding | The specified `×20` formula saturates the sample outputs (1.0/0.0), and a proposed `>0.4` threshold would misclassify the neutral empty score. Calibrate before classifier use. No backend API wiring yet. |
+| Calibration/integration | Classifier calibration outstanding; heuristic API wiring complete | The specified `×20` formula saturates sample outputs (1.0/0.0), and a proposed `>0.4` threshold would misclassify the neutral empty score. The Phase 4 API exposes the Rust functions as separate review signals only; calibration is still required before any future classifier use. |
 
 See [`PHASE2_RUST.md`](PHASE2_RUST.md) for build steps and the score/label caveats.
 
+## Phase 3 — Closed without training (2026-12-01)
+
+| Item | Status | Evidence / limits |
+|---|---|---|
+| Training corpus readiness | Blocked; no training | The sidecar has 20 observations (11 historical positives, 9 unknowns, 0 negatives); the complete-case training CSV has 0 rows. Synthetic rows remain fixture-only. |
+| Classifier training/evaluation/export | Not implemented by scope | No model training, metrics, serialized model, or inference probability was produced. |
+| Wrapper detector | Not implemented by scope | No sentence-transformer was loaded and no embeddings/similarities were computed. |
+
+Phase 3 is explicitly closed for this prototype without training. This is not a claim that the data requirements were satisfied. Keep `backend/app/ml/classifier.py` and `wrapper_detector.py` as placeholders; do not load joblib or sentence-transformers in Phase 4.
+
+## Phase 4 — Evidence-first backend (2026-12-01)
+
+| Item | Status | Evidence / limits |
+|---|---|---|
+| 4.1 FastAPI, CORS, startup, health | Complete | App title/version set; CORS reads configured origins; startup loads both Trust DB groups and fails if the file/data is missing or invalid; `/api/health` reports 30 Trust DB records and implementation states. |
+| 4.2 Model loader | Intentionally not implemented | Phase 3 is closed without training; no joblib model or sentence-transformer is loaded. |
+| 4.3 `POST /api/verdict` | Complete for approved scope | Trust DB match and independent Rust heuristic signals retain statuses/input provenance. Missing inputs are `insufficient_input`; there is no combined score/probability. Classifier/wrapper statuses remain `not_implemented`. |
+| 4.4 `POST /api/compare` | Complete for approved scope | Validates two or three distinct names and returns Trust DB lookup results only. |
+| 4.5 `GET /api/trending` | Complete with upstream fallback | Attempts Arena's text leaderboard; live rows can be empty/unavailable. It still returns all five dated historical-risk records without claiming current status. |
+| 4.6 Gemini explanations | Complete with per-call fallback | Configured `GEMINI_API_KEY` only; Gemini 2.0 Flash is optional. Plain and technical calls independently report `llm` or `fallback`; no key is hardcoded. |
+| 4.7 Rust wiring | Complete with graceful degradation | Optional `compass_core` import; if unavailable, verdict remains HTTP 200 with Trust DB data and Rust signals marked unavailable where inputs were supplied. |
+| 4.8 Validation/errors | Complete | Malformed requests return 422; absent Trust DB fails startup; Arena/LLM failures degrade to empty/fallback output. |
+| 4.9 Endpoint tests | Complete | `backend/tests/test_api_endpoints.py` covers Genie, Claude, an unknown app with signals, missing inputs, Rust fallback, comparison, trending, validation, startup failure, and per-call LLM fallback. |
+
+**Verification (2026-12-01):** `backend/.venv/bin/python -m pytest -q backend/tests` passed (51 tests; one Starlette deprecation warning). `compileall`, `git diff --check`, `validate_training_seed.py`, and `validate_phase1_data.py` passed. The seed validator still reports 0 complete binary-labeled training rows and blocks training.
+
+The Phase 4 API uses only these `overall_assessment.value` strings: `documented_risk`, `documented_legitimate`, `signals_only`, and `insufficient_evidence`. A `documented_legitimate` result confirms only an official identity match; it is not a safety/privacy certification. Historical risk matches are explicitly date-scoped, and all Rust outputs are qualified heuristics/review prompts, never probabilities or findings.
+
 ## Remaining phases
 
-The current phase sequence and acceptance items are in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md). Phase 1's real labeled dataset is still outstanding; keep all synthetic rows out of training/evaluation and do not treat official product identity as a safety label. Phase 2 is complete; Phase 3 model training/evaluation and later phases remain as tracked there.
+The current phase sequence and acceptance items are in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md). Phase 1's real labeled dataset remains incomplete; keep synthetic rows out of training/evaluation and do not treat official product identity as a safety label. Phase 2 is complete. Phase 3 was closed without training; do not reopen training unless the user explicitly changes scope and the dataset gates are met. Phase 4 implementation/tests are recorded above; later frontend, integration, deployment, and demo work remains tracked in the master plan.

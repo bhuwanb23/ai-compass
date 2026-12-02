@@ -2,7 +2,9 @@
 
 **Architecture version:** Proposed full-stack architecture  
 **Added:** 2026-12-01  
-**Status:** Full-stack architecture proposal plus verified Phase 0 scaffold; product features are not yet implemented.
+**Status:** Full-stack proposal plus verified Phase 4 evidence-first backend; the frontend is not yet connected to the product API.
+
+**Implementation override:** Phase 3 is closed without training. The current Phase 4 backend contract is recorded in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md) and [`BUILD_TRACKER.md`](BUILD_TRACKER.md): no classifier probability, combined risk score, or wrapper similarity is produced. The model/training sections below remain future design proposals, not implemented behavior.
 
 **Scope note:** This proposal supersedes the earlier Streamlit/Gradio suggestion. The latest Master Build Plan explicitly schedules comparison, a trending feed, and the Technical ↔ Plain Language toggle; the original v2 product spec had treated them as future work. The weekly digest details remain unclear.
 

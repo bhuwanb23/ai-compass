@@ -1,6 +1,6 @@
 # 🧭 AI Compass — Master Build Plan
 
-**Status:** Phase 0 complete; Phase 1 has a synthetic fixture plus a 20-record evidence sidecar (11 historically scoped positive labels from three source groups, 8 current app unknowns, and 1 separate U.S. complaint unknown; no negative labels). The user-approved scope includes chatbot-driven web purchase/intake funnels for non-AI services as separate surfaces. Current U.S. App Store and official pricing evidence is captured for five official products. The complete-case 16-column training CSV currently has 0 rows. Phase 2 Rust module is implemented and verified (9 Rust tests). No model training/evaluation has started.
+**Status (2026-12-01):** Phases 0–2 are complete. Phase 1 has a synthetic fixture plus a 20-record evidence sidecar (11 historically scoped positive labels from three source groups, 8 current app unknowns, and 1 separate U.S. complaint unknown; no negative labels). The user-approved scope includes chatbot-driven web purchase/intake funnels for non-AI services as separate surfaces. Current U.S. App Store and official pricing evidence is captured for five official products. The complete-case 16-column training CSV has 0 rows. Phase 3 is explicitly closed without training. Phase 4's evidence-first backend is implemented and endpoint-tested; classifier and wrapper detection remain unimplemented.
 
 **Scope:** Phase 0 through Phase 9
 
@@ -64,25 +64,37 @@
 - `maturin develop` installed the editable extension into `backend/.venv`; Rust-extension tests: 9 passed. The separate feature-extractor tests: 7 passed (16 Python tests total).
 - See [`PHASE2_RUST.md`](PHASE2_RUST.md) for commands, behavior, and calibration/scope caveats. In particular, the provided `×20` score formula saturates example outputs and the suggested `0.4` threshold conflicts with the neutral empty score; these are not calibrated classifier thresholds.
 
-## Phase 3 — ML Training Pipeline
+## Phase 3 — ML Training Pipeline (closed without training)
 
-- [ ] **3.1** Complete training and inference feature extraction (14-feature contract specified; preliminary Rust-backed CSV builder exists, but the real corpus/missingness protocol and single-query inference path are unfinished).
-- [ ] **3.2** Model training (Random Forest + Logistic Regression comparison).
-- [ ] **3.3** Evaluation (accuracy, confusion matrix, feature importances).
-- [ ] **3.4** Serialize final model via `joblib`.
-- [ ] **3.5** Wrapper Detector setup (MiniLM-L6-v2 + cosine-similarity baseline).
+**Closure note (2026-12-01):** Phase 3 is explicitly closed for this prototype without training. The complete-case CSV has 0 rows, the labeled corpus has no verified negative class, and the required per-class threshold is unmet. This closure does not imply that the model work was completed or that training gates passed.
 
-## Phase 4 — Backend (FastAPI)
+- [ ] **3.1** Complete training and single-query feature pipeline — not required for the Phase 4 evidence-first prototype.
+- [ ] **3.2** Classifier training/comparison — not implemented; do not train or report metrics.
+- [ ] **3.3** Model evaluation — not implemented; no AI Compass model metrics exist.
+- [ ] **3.4** `joblib` export — not implemented; no model artifact exists.
+- [ ] **3.5** MiniLM wrapper detector — not implemented; do not load sentence-transformers or compute similarities.
 
-- [ ] **4.1** App skeleton + Uvicorn + CORS + health check.
-- [ ] **4.2** Startup model loader (`joblib` + sentence-transformers preload).
-- [ ] **4.3** `POST /api/verdict` — full seven-step ML pipeline.
-- [ ] **4.4** `POST /api/compare` — multi-tool comparison logic.
-- [ ] **4.5** `GET /api/trending` — Arena API integration.
-- [ ] **4.6** LLM integration (Gemini 2.0 Flash — plain + technical explanations).
-- [ ] **4.7** Rust module import + wiring into pipeline.
-- [ ] **4.8** Error handling, fallbacks, rate-limit guards.
-- [ ] **4.9** Local end-to-end API testing (Postman / `curl`).
+## Phase 4 — Evidence-first Backend (FastAPI)
+
+The approved Phase 4 scope is Trust DB evidence + separate Rust heuristics and explanations, not the earlier proposed ML pipeline. `overall_assessment.value` is one of `documented_risk`, `documented_legitimate`, `signals_only`, or `insufficient_evidence`; no classifier probability, scam score, or combined risk score is produced.
+
+- [x] **4.1** FastAPI app, configured CORS, startup Trust DB loading (fail if missing/invalid), and health response with entry count/statuses.
+- [ ] **4.2** Startup model loader — intentionally not implemented because Phase 3 closed without training; no `joblib` or sentence-transformer loading.
+- [x] **4.3** `POST /api/verdict` — optional description/pricing/category/permissions; Trust DB match plus separate Rust heuristic values/statuses/input provenance; missing inputs remain `insufficient_input`; classifier/wrapper placeholders stay `not_implemented`.
+- [x] **4.4** `POST /api/compare` — validates 2–3 distinct names; Trust DB lookup only.
+- [x] **4.5** `GET /api/trending` — attempts Arena top-ten text leaderboard and returns all source-backed historical-risk records; upstream failure/empty data degrades to an empty leaderboard without stale substitutions.
+- [x] **4.6** Optional Gemini 2.0 Flash plain and technical explanations with independent per-call fallback and source labels; credentials come only from settings.
+- [x] **4.7** Optional Rust module import/wiring; Rust unavailability returns HTTP 200 with Trust DB data and explicit signal statuses.
+- [x] **4.8** Validation/errors and graceful upstream/provider fallbacks; missing Trust DB prevents startup.
+- [x] **4.9** Endpoint tests for Genie, Claude, unknown app with supplied signals, missing inputs, comparison, trending, validation, startup failure, Rust unavailability, and LLM fallback.
+
+### Phase 4 verification (2026-12-01)
+
+- FastAPI title/version: `AI Compass API` / `0.1.0-prototype`; health reports 30 Trust DB records, Rust import status, and classifier/wrapper `not_implemented`.
+- RapidFuzz `WRatio` is bounded by token-set similarity to prevent a high fuzzy score from a single generic word in a long alias. The threshold is strictly `>80`; exact 80 is rejected and tested (ChatGPT vs historical Chat GBT).
+- The live Arena service returned no current text leaderboard rows during this implementation. The endpoint returns an explicit empty/unavailable status and the five dated historical-risk records; it does not fabricate or substitute cached model rankings.
+- `backend/.venv/bin/python -m pytest -q backend/tests`: 51 passed, 1 Starlette deprecation warning. Both Phase 1 validators passed; the training seed remains blocked at 0 complete binary-labeled rows. `compileall` and `git diff --check` passed.
+- No API key was configured; test requests use deterministic fallbacks. No classifier, wrapper model, training, probability, or model metric was introduced.
 
 ## Phase 5 — Frontend (React + Vite)
 
@@ -131,15 +143,16 @@
 ## Recommended execution order
 
 ```text
-Phase 0 → Phase 1 evidence collection + Phase 2 Rust (parallel)
-→ Phase 3 feature pipeline/preparation
-→ Phase 3 training only after two evidence-backed classes and leakage review
-→ Phase 4 → Phase 5 → Phase 6 → Phase 7 → Phase 8 → Phase 9
+Phase 0 → Phase 1 evidence collection + Phase 2 Rust (complete)
+→ Phase 3 explicitly closed without training
+→ Phase 4 evidence-first backend (implemented and endpoint-tested)
+→ Phase 5 → Phase 6 → Phase 7 → Phase 8 → Phase 9
 ```
 
-- Phase 2 is independent and can run while Phase 1 evidence is collected.
-- Phase 3.1 scaffolding can proceed early, but model training/evaluation depends on a real labeled corpus; the synthetic fixture is not eligible.
-- Phase 5 can begin with a UI skeleton while Phase 4 is being built; connect the frontend after the API contract is ready.
+- Phase 3 remains closed; do not start training/evaluation or add model artifacts unless the user explicitly reopens that scope and the evidence gates are met.
+- The synthetic fixture is never eligible for training or evaluation.
+- Phase 5 can now consume the Phase 4 API contract; UI labels must retain the evidence, identity-only, heuristic, missing-input, and fallback distinctions.
+
 
 ## Phase status convention
 
