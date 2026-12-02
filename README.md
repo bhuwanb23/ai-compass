@@ -6,7 +6,7 @@ AI Compass is a consumer-facing first-pass guide for evaluating AI apps, tools, 
 
 ## Project status
 
-**The evidence-first Phase 4 backend prototype is implemented and tested.** Phase 1 contains 20 evidence observations but 0 complete binary-labeled training rows. Phase 2's Rust heuristics are implemented; Phase 3 is closed without training. The API exposes Trust DB matches, separate heuristic review signals, comparison, trending, and optional Gemini explanations. Classifier training and wrapper detection remain unimplemented, and no real LLM key is included.
+**The evidence-first Phase 4 backend and Phase 5 React frontend prototypes are implemented.** Phase 1 contains 20 evidence observations but 0 complete binary-labeled training rows. Phase 2's Rust heuristics are implemented; Phase 3 is closed without training. The API and UI expose Trust DB matches, separate heuristic review signals, comparison, trending, and optional Gemini explanations. Classifier training and wrapper detection remain unimplemented, and no real LLM key is included.
 
 ## Repository layout
 

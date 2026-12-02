@@ -1,19 +1,50 @@
+import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import './App.css'
+import Layout from '@/components/Layout'
 
-function App() {
+function NotFound() {
   return (
-    <main className="app-shell">
-      <section className="intro-card">
-        <div className="compass-mark" aria-hidden="true">🧭</div>
-        <p className="eyebrow">PHASE 0 · PROJECT BOOTSTRAP</p>
-        <h1>AI Compass</h1>
-        <p className="lede">The project scaffold is ready for the next build phases.</p>
-        <p className="muted">The verdict, trust signals, and comparison experience will be added in later phases.</p>
-        <Button variant="outline" disabled>Bootstrap complete · Phase 1 next</Button>
-      </section>
-    </main>
+    <section className="empty-page">
+      <p className="eyebrow">PAGE NOT FOUND</p>
+      <h1>That route does not exist.</h1>
+      <Button asChild>
+        <Link to="/">Return home</Link>
+      </Button>
+    </section>
   )
 }
 
-export default App
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        lazy: async () => {
+          const { default: Home } = await import('@/pages/Home')
+          return { Component: Home }
+        },
+      },
+      {
+        path: 'verdict',
+        lazy: async () => {
+          const { default: Verdict } = await import('@/pages/Verdict')
+          return { Component: Verdict }
+        },
+      },
+      {
+        path: 'compare',
+        lazy: async () => {
+          const { default: Compare } = await import('@/pages/Compare')
+          return { Component: Compare }
+        },
+      },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
+
+export default function App() {
+  return <RouterProvider router={router} />
+}

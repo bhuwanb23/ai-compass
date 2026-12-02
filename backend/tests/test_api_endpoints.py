@@ -101,7 +101,7 @@ def test_unknown_app_with_inputs_returns_independent_rust_signals(client):
     response = client.post(
         "/api/verdict",
         json={
-            "app_name": "Unknown AI App 7633",
+            "app_name": "Unknown Assistant 99273",
             "description": "A revolutionary assistant with a reproducible evaluation.",
             "pricing_text": "Free trial, then weekly subscription.",
             "category": "ai_chat",
@@ -283,6 +283,7 @@ def test_trust_db_loader_matches_aliases_and_uses_strict_80_point_cutoff():
     isolated_db = {"known_scams": [{"app_name": "Chat GBT"}], "known_legit": []}
     assert find_trust_match("ChatGPT", isolated_db) is None
     assert find_trust_match("NoSuch Chatbot 734", trust_db) is None
+    assert find_trust_match("Unknown Assistant 99273", trust_db) is None
     assert find_trust_match("ChatGenie Pro", trust_db) is None
 
 

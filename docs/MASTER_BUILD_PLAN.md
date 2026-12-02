@@ -98,14 +98,21 @@ The approved Phase 4 scope is Trust DB evidence + separate Rust heuristics and e
 
 ## Phase 5 — Frontend (React + Vite)
 
-- [ ] **5.1** Vite project init + Tailwind v4 + shadcn/ui setup.
-- [ ] **5.2** Routing setup (React Router v7) + layout shell.
-- [ ] **5.3** Axios API client + environment config.
-- [ ] **5.4** **Screen 1** — Home / Search (input bar, trending feed, Cmd+K).
-- [ ] **5.5** **Screen 2** — Verdict Card (risk-score bar, reasons, privacy card, benchmark chart, plain/technical toggle).
-- [ ] **5.6** **Screen 3** — Comparison View (TanStack Table + Recharts multi-line chart).
-- [ ] **5.7** Loading skeletons + error states + empty states.
-- [ ] **5.8** Mobile responsiveness pass.
+- [x] **5.1** Verify Vite + Tailwind v4, shadcn setup/components, `@` alias, and `VITE_API_BASE_URL=http://localhost:8000`; the dev/preview server proxies `/api` same-origin.
+- [x] **5.2** `src/api/client.js` Axios client (15-second timeout), verdict/compare/trending helpers, structured errors, and request activity tracking.
+- [x] **5.3** `createBrowserRouter` routes `/`, `/verdict`, `/compare`; shared sticky nav/layout/footer and context-backed global loading indicator.
+- [x] **5.4** **Screen 1** — Home/search, optional detail accordion, how-it-works cards, documented-risk list, Arena models/empty state.
+- [x] **5.5** **Screen 2** — Evidence-first verdict view, four qualitative badge values, Trust DB evidence, plain/technical explanations, separate Rust signals, and not-assessed details. No risk-score bar or chart.
+- [x] **5.6** **Screen 3** — Card-based Trust DB comparison for two or three names; no TanStack Table or charts.
+- [x] **5.7** Skeletons, inline errors, empty states, no-router-state fallback, and global loading indicator.
+- [x] **5.8** Responsive CSS for single-column mobile views and hidden mobile nav links.
+
+### Phase 5 verification (2026-12-01)
+
+- `npm run build`: passed; route-level chunks split and no chunk-size warning.
+- `npm run lint`: 0 errors; 4 non-blocking `react/only-export-components` warnings from generated shadcn variant exports.
+- Started the API and Vite dev server. `/`, `/verdict`, and `/api` proxy smoke checks passed. End-to-end sample API calls through Vite produced `Genie → documented_risk`, `Claude → documented_legitimate`, and an unknown app with supplied inputs → `signals_only`; comparison returned Genie/Claude records; trending returned five historical entries and an empty/unavailable Arena leaderboard.
+- A graphical browser console and device-width visual pass were not automated; responsive breakpoints are present in CSS and the live preview is available for manual review.
 
 ## Phase 6 — Integration & QA
 
@@ -146,12 +153,13 @@ The approved Phase 4 scope is Trust DB evidence + separate Rust heuristics and e
 Phase 0 → Phase 1 evidence collection + Phase 2 Rust (complete)
 → Phase 3 explicitly closed without training
 → Phase 4 evidence-first backend (implemented and endpoint-tested)
-→ Phase 5 → Phase 6 → Phase 7 → Phase 8 → Phase 9
+→ Phase 5 React/Vite frontend (implemented; manual visual QA available in preview)
+→ Phase 6 → Phase 7 → Phase 8 → Phase 9
 ```
 
 - Phase 3 remains closed; do not start training/evaluation or add model artifacts unless the user explicitly reopens that scope and the evidence gates are met.
 - The synthetic fixture is never eligible for training or evaluation.
-- Phase 5 can now consume the Phase 4 API contract; UI labels must retain the evidence, identity-only, heuristic, missing-input, and fallback distinctions.
+- Phase 5 is implemented against the Phase 4 API. Proceed to Phase 6 for deeper integration QA; preserve evidence, identity-only, heuristic, missing-input, and fallback distinctions.
 
 
 ## Phase status convention

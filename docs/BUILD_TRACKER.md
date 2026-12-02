@@ -4,7 +4,7 @@
 
 **Workspace repository:** `/home/user/ai-compass`
 
-**Current focus:** Phase 4 evidence-first backend prototype. Phase 3 is closed without model training: the 20-observation sidecar remains evidence only (11 historically scoped positive labels, 9 unknowns, 0 negatives), and the complete-case training CSV has 0 eligible rows. The Phase 4 API exposes Trust DB identity/historical records and separate Rust review signals; classifier and wrapper detection remain unimplemented. Current U.S. App Store and official price-card evidence is preserved for Claude, ChatGPT, Gemini, Copilot, and Perplexity.
+**Current focus:** Phase 5 React + Vite frontend. The Phase 4 evidence-first API is implemented and smoke-tested through the Vite proxy; the frontend now provides search/trending, a stateful verdict view, and Trust DB-only comparison. Phase 3 remains closed without training: the 20-observation sidecar is evidence only (11 historically scoped positives, 9 unknowns, 0 negatives), and the complete-case training CSV has 0 eligible rows. Classifier and wrapper detection remain unimplemented.
 
 ## Phase 0 status
 
@@ -96,18 +96,33 @@ Phase 3 is explicitly closed for this prototype without training. This is not a 
 |---|---|---|
 | 4.1 FastAPI, CORS, startup, health | Complete | App title/version set; CORS reads configured origins; startup loads both Trust DB groups and fails if the file/data is missing or invalid; `/api/health` reports 30 Trust DB records and implementation states. |
 | 4.2 Model loader | Intentionally not implemented | Phase 3 is closed without training; no joblib model or sentence-transformer is loaded. |
-| 4.3 `POST /api/verdict` | Complete for approved scope | Trust DB match and independent Rust heuristic signals retain statuses/input provenance. Missing inputs are `insufficient_input`; there is no combined score/probability. Classifier/wrapper statuses remain `not_implemented`. |
+| 4.3 `POST /api/verdict` | Complete for approved scope | Trust DB match and independent Rust heuristic signals retain statuses/input provenance. Non-exact name matches require informative token overlap to avoid matches based only on generic terms such as “assistant.” Missing inputs are `insufficient_input`; there is no combined score/probability. Classifier/wrapper statuses remain `not_implemented`. |
 | 4.4 `POST /api/compare` | Complete for approved scope | Validates two or three distinct names and returns Trust DB lookup results only. |
 | 4.5 `GET /api/trending` | Complete with upstream fallback | Attempts Arena's text leaderboard; live rows can be empty/unavailable. It still returns all five dated historical-risk records without claiming current status. |
 | 4.6 Gemini explanations | Complete with per-call fallback | Configured `GEMINI_API_KEY` only; Gemini 2.0 Flash is optional. Plain and technical calls independently report `llm` or `fallback`; no key is hardcoded. |
 | 4.7 Rust wiring | Complete with graceful degradation | Optional `compass_core` import; if unavailable, verdict remains HTTP 200 with Trust DB data and Rust signals marked unavailable where inputs were supplied. |
 | 4.8 Validation/errors | Complete | Malformed requests return 422; absent Trust DB fails startup; Arena/LLM failures degrade to empty/fallback output. |
-| 4.9 Endpoint tests | Complete | `backend/tests/test_api_endpoints.py` covers Genie, Claude, an unknown app with signals, missing inputs, Rust fallback, comparison, trending, validation, startup failure, and per-call LLM fallback. |
+| 4.9 Endpoint tests | Complete | `backend/tests/test_api_endpoints.py` covers Genie, Claude, an unknown app with signals (including a generic “Unknown Assistant” false-positive regression), missing inputs, Rust fallback, comparison, trending, validation, startup failure, and per-call LLM fallback. |
 
 **Verification (2026-12-01):** `backend/.venv/bin/python -m pytest -q backend/tests` passed (51 tests; one Starlette deprecation warning). `compileall`, `git diff --check`, `validate_training_seed.py`, and `validate_phase1_data.py` passed. The seed validator still reports 0 complete binary-labeled training rows and blocks training.
 
 The Phase 4 API uses only these `overall_assessment.value` strings: `documented_risk`, `documented_legitimate`, `signals_only`, and `insufficient_evidence`. A `documented_legitimate` result confirms only an official identity match; it is not a safety/privacy certification. Historical risk matches are explicitly date-scoped, and all Rust outputs are qualified heuristics/review prompts, never probabilities or findings.
 
+## Phase 5 — React + Vite frontend (2026-12-01)
+
+| Item | Status | Evidence / limits |
+|---|---|---|
+| 5.1 Project/config | Implemented | Existing Vite + React scaffold retained; Tailwind v4 and shadcn config/components are present; `@` alias works in Vite/jsconfig; `.env` has `VITE_API_BASE_URL=http://localhost:8000`; dev/preview `/api` proxies to the configured backend. |
+| 5.2 API client | Implemented | Axios 15-second timeout, verdict/compare/trending helpers, structured errors, exact 0/422/500 messages, and request activity tracking. Browser calls use relative `/api` URLs for local proxying. |
+| 5.3 Routing/layout | Implemented | `createBrowserRouter` routes `/`, `/verdict`, `/compare`; sticky 56px nav, 1024px content shell, footer, and React-context-backed global progress indicator. |
+| 5.4 Home | Implemented | Search with collapsible optional details, inline errors, how-it-works cards, trending documented risks, and Arena empty/loading/error states. |
+| 5.5 Verdict | Implemented | Router-state handling, four qualitative assessment badges, Trust DB evidence, plain/technical tabs, separate Rust signal cards, and collapsed not-assessed section. Match scores are labeled as name similarity, not confidence/risk. |
+| 5.6 Compare | Implemented | Two required inputs plus optional third, Trust DB match cards only, API scope note, skeleton and inline error states. |
+| 5.7 Async states | Implemented | Skeletons, inline API errors, empty states, direct `/verdict` fallback, and global loading indicator. |
+| 5.8 Responsive styling | Implemented in CSS | Single-column mobile verdict/home/compare layouts; mobile nav links are hidden as permitted. Automated browser viewport measurement is not available in this environment. |
+
+**Verification (2026-12-01):** `npm run build` passed with route-level code splitting and no chunk-size warning. `npm run lint` completed with 4 non-blocking `react/only-export-components` warnings in generated shadcn variant exports. The dev server and API both started; `/`, `/verdict`, `/api/health`, `/api/verdict` (Genie, Claude, and unknown-with-inputs), `/api/compare`, and `/api/trending` returned expected HTTP responses through the Vite `/api` proxy. Live preview is running on port 5173. A graphical browser/mobile visual pass remains manual.
+
 ## Remaining phases
 
-The current phase sequence and acceptance items are in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md). Phase 1's real labeled dataset remains incomplete; keep synthetic rows out of training/evaluation and do not treat official product identity as a safety label. Phase 2 is complete. Phase 3 was closed without training; do not reopen training unless the user explicitly changes scope and the dataset gates are met. Phase 4 implementation/tests are recorded above; later frontend, integration, deployment, and demo work remains tracked in the master plan.
+The current phase sequence and acceptance items are in [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md). Phase 1's real labeled dataset remains incomplete; keep synthetic rows out of training/evaluation and do not treat official product identity as a safety label. Phase 2 is complete. Phase 3 was closed without training; do not reopen training unless the user explicitly changes scope and the dataset gates are met. Phase 4 implementation/tests and Phase 5 UI work are recorded above; Phase 6 integration QA, deployment, and demo work remain tracked in the master plan.
