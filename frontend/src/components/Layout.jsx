@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { getApiActivitySnapshot, subscribeApiActivity } from '@/api/activity'
 import { ApiLoadingContext, useApiLoading } from '@/components/ApiLoadingContext'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import compassMark from '@/assets/compass-mark.png'
 
 function GlobalProgress() {
   const isLoading = useApiLoading()
@@ -42,7 +43,7 @@ export default function Layout() {
           <header className="site-nav">
             <div className="site-nav__inner">
               <NavLink to="/" className="brand" aria-label="AI Compass home">
-                <span className="brand__mark" aria-hidden="true">🧭</span>
+                <img className="brand__mark" src={compassMark} alt="" aria-hidden="true" />
                 <span>AI Compass</span>
               </NavLink>
               <nav className="nav-links" aria-label="Main navigation">

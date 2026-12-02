@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs><linearGradient id="bg" x1="90" y1="20" x2="1100" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FFFD"/><stop offset="1" stop-color="#DDF2EE"/></linearGradient><linearGradient id="line" x1="160" y1="540" x2="970" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#174F61"/><stop offset="1" stop-color="#43B9A3"/></linearGradient></defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <circle cx="1040" cy="115" r="210" stroke="#A3D6CE" stroke-width="2"/><circle cx="1040" cy="115" r="160" stroke="#A3D6CE" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M92 504c188-128 233 13 394-119 143-117 193-29 302-119 70-57 129-84 252-111" stroke="url(#line)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="88" y="93" width="74" height="74" rx="22" fill="#174F61"/><path d="m144 111-10 28-28 10 10-28 28-10Z" fill="#B8E6DD" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="126" cy="131" r="5" fill="#174F61" stroke="#fff" stroke-width="2"/>
+  <text x="88" y="245" fill="#172C3F" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-3">Cut through</text><text x="88" y="318" fill="#117C78" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-3">the AI hype.</text>
+  <text x="92" y="370" fill="#55717C" font-family="Arial, sans-serif" font-size="22">Evidence-first signals for better AI decisions.</text>
+  <text x="92" y="548" fill="#174F61" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">AI COMPASS</text>
+  <text x="92" y="577" fill="#66828A" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">EVIDENCE BEFORE HYPE</text>
+</svg>

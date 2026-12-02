@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" fill="none">
+  <defs><linearGradient id="a" x1="80" y1="335" x2="655" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#174F61"/><stop offset="1" stop-color="#43B9A3"/></linearGradient></defs>
+  <rect x="10" y="10" width="740" height="400" rx="24" fill="#FBFDFD" stroke="#DCE9EB"/>
+  <text x="40" y="52" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">COMPARISON WITHOUT THE HYPE</text>
+  <text x="40" y="80" fill="#172C3F" font-family="Arial, sans-serif" font-size="21" font-weight="700">Different tools, same evidence frame.</text>
+  <path d="M78 329h600M78 329V130" stroke="#B7CBCF" stroke-width="1.5"/>
+  <path d="M78 280h600M78 230h600M78 180h600" stroke="#E6EEEE" stroke-dasharray="4 5"/>
+  <path d="M134 282 258 220l118 28 124-88 112 43" stroke="url(#a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="282" r="6" fill="#fff" stroke="#174F61" stroke-width="3"/><circle cx="258" cy="220" r="6" fill="#fff" stroke="#174F61" stroke-width="3"/><circle cx="376" cy="248" r="6" fill="#fff" stroke="#174F61" stroke-width="3"/><circle cx="500" cy="160" r="6" fill="#fff" stroke="#174F61" stroke-width="3"/><circle cx="612" cy="203" r="6" fill="#fff" stroke="#174F61" stroke-width="3"/>
+  <text x="104" y="356" fill="#6D818A" font-family="Arial, sans-serif" font-size="10">price</text><text x="239" y="356" fill="#6D818A" font-family="Arial, sans-serif" font-size="10">privacy</text><text x="355" y="356" fill="#6D818A" font-family="Arial, sans-serif" font-size="10">evidence</text><text x="485" y="356" fill="#6D818A" font-family="Arial, sans-serif" font-size="10">benchmark</text><text x="606" y="356" fill="#6D818A" font-family="Arial, sans-serif" font-size="10">fit</text>
+  <rect x="549" y="102" width="126" height="50" rx="12" fill="#174F61"/><text x="563" y="124" fill="#B8E6DD" font-family="Arial, sans-serif" font-size="9" font-weight="700">READ THE SHAPE</text><text x="563" y="140" fill="#fff" font-family="Arial, sans-serif" font-size="10">not one magic score</text>
+</svg>

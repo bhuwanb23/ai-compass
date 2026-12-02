@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect x="10" y="10" width="380" height="280" rx="24" fill="#F8FCFC" stroke="#DCE9EB"/>
+  <circle cx="178" cy="128" r="55" fill="#E7F5F2" stroke="#B8DCD5" stroke-width="2"/>
+  <circle cx="170" cy="120" r="25" stroke="#174F61" stroke-width="7"/>
+  <path d="m188 139 23 23" stroke="#174F61" stroke-width="7" stroke-linecap="round"/>
+  <path d="M144 207h111" stroke="#C2D9D8" stroke-width="4" stroke-linecap="round"/><path d="M165 221h69" stroke="#D5E7E5" stroke-width="4" stroke-linecap="round"/>
+  <text x="108" y="62" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">NO SIGNAL YET</text>
+</svg>

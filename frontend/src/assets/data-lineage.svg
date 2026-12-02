@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" fill="none">
+  <rect x="10" y="10" width="800" height="360" rx="24" fill="#FBFDFD" stroke="#DCE9EB"/>
+  <text x="40" y="52" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">TRACEABLE BY DESIGN</text>
+  <text x="40" y="80" fill="#172C3F" font-family="Arial, sans-serif" font-size="21" font-weight="700">Follow the trail behind the answer.</text>
+  <path d="M116 184h560" stroke="#B4D9D2" stroke-width="3" stroke-dasharray="6 8"/>
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(52 135)"><circle cx="64" cy="49" r="48" fill="#E7F5F2" stroke="#B8DCD5"/><circle cx="64" cy="49" r="19" fill="#174F61"/><path d="M56 49h16M64 41v16" stroke="#B8E6DD" stroke-width="2" stroke-linecap="round"/><text x="19" y="123" fill="#334B5B" font-size="12" font-weight="700">Source</text><text x="0" y="142" fill="#7B8B97" font-size="10">capture + date</text></g>
+    <g transform="translate(276 135)"><circle cx="64" cy="49" r="48" fill="#EEF3FB" stroke="#C9D8EC"/><rect x="46" y="32" width="36" height="34" rx="5" fill="#4B70A4"/><path d="M53 43h22M53 51h22M53 59h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="23" y="123" fill="#334B5B" font-size="12" font-weight="700">Record</text><text x="8" y="142" fill="#7B8B97" font-size="10">normalized evidence</text></g>
+    <g transform="translate(500 135)"><circle cx="64" cy="49" r="48" fill="#FFF4DE" stroke="#F1DCA8"/><path d="M64 29v20l13 9" stroke="#B47A24" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="49" r="23" stroke="#B47A24" stroke-width="2"/><text x="20" y="123" fill="#334B5B" font-size="12" font-weight="700">Context</text><text x="4" y="142" fill="#7B8B97" font-size="10">scope + freshness</text></g>
+  </g>
+</svg>

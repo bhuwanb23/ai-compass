@@ -41,14 +41,10 @@
 }
 
 .brand__mark {
-  display: grid;
+  display: block;
   width: 29px;
   height: 29px;
-  place-items: center;
-  border: 1px solid #d8e7e8;
-  border-radius: 9px;
-  background: #f1faf8;
-  font-size: 17px;
+  flex: 0 0 29px;
 }
 
 .nav-links {
