@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from .routers.compare import router as compare_router
 from .routers.trending import router as trending_router
 from .routers.verdict import router as verdict_router
+from .utils.privacy_db_loader import load_privacy_db
 from .utils.trust_db_loader import load_trust_db
 from .utils.config import settings
 
@@ -29,6 +30,11 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     except (FileNotFoundError, ValueError) as exc:
         # A missing/invalid Trust DB is a startup failure, not a reason to
         # return a fabricated empty database or ungrounded assessment.
+        raise RuntimeError(f"AI Compass cannot start: {exc}") from exc
+
+    try:
+        application.state.privacy_db = load_privacy_db()
+    except (FileNotFoundError, ValueError) as exc:
         raise RuntimeError(f"AI Compass cannot start: {exc}") from exc
 
     try:
@@ -85,11 +91,14 @@ async def validation_error_handler(
 def health_check(request: Request) -> dict[str, Any]:
     """Report loaded evidence and implementation status without model claims."""
     trust_db = getattr(request.app.state, "trust_db", {})
+    privacy_db = getattr(request.app.state, "privacy_db", {})
     scams = trust_db.get("known_scams", []) if isinstance(trust_db, dict) else []
     legit = trust_db.get("known_legit", []) if isinstance(trust_db, dict) else []
+    profiles = privacy_db.get("profiles", []) if isinstance(privacy_db, dict) else []
     return {
         "status": "ok",
         "trust_db_entries": len(scams) + len(legit),
+        "privacy_db_entries": len(profiles),
         "rust_module": getattr(request.app.state, "rust_module_status", "unavailable"),
         "classifier": "not_implemented",
         "wrapper_detector": "not_implemented",

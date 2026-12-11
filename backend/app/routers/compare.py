@@ -1,4 +1,4 @@
-"""Name-only Trust DB comparison; deliberately no classifier or signal score."""
+"""Name-only Trust/Privacy DB comparison; no classifier or signal score."""
 from __future__ import annotations
 
 from typing import Any
@@ -6,6 +6,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
+from ..utils.privacy_db_loader import find_privacy_match, public_privacy_match
 from ..utils.trust_db_loader import find_trust_match, public_trust_match
 
 router = APIRouter(tags=["compare"])
@@ -39,11 +40,26 @@ def compare_apps(payload: CompareRequest, request: Request) -> dict[str, Any]:
     trust_db = getattr(request.app.state, "trust_db", None)
     if not isinstance(trust_db, dict):
         raise HTTPException(status_code=500, detail="Trust DB is not loaded")
+    privacy_db = getattr(request.app.state, "privacy_db", None)
     results = []
     for name in payload.app_names:
         match = find_trust_match(name, trust_db)
-        results.append({"query": name, "trust_db_match": public_trust_match(match)})
+        privacy = (
+            find_privacy_match(name, privacy_db)
+            if isinstance(privacy_db, dict)
+            else None
+        )
+        results.append(
+            {
+                "query": name,
+                "trust_db_match": public_trust_match(match),
+                "privacy_profile": public_privacy_match(privacy),
+            }
+        )
     return {
         "results": results,
-        "scope": "Trust DB name/alias lookup only; no Rust signals or classifier score computed.",
+        "scope": (
+            "Trust DB and Privacy DB name/alias lookup only; "
+            "no Rust signals or classifier score computed."
+        ),
     }

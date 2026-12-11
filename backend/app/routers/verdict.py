@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
 from ..utils.llm_client import generate_explanation_with_source
+from ..utils.privacy_db_loader import find_privacy_match, public_privacy_match
 from ..utils.trust_db_loader import find_trust_match, public_trust_match
 
 router = APIRouter(tags=["verdict"])
@@ -254,12 +255,21 @@ async def create_verdict(payload: VerdictRequest, request: Request) -> dict[str,
         raise HTTPException(status_code=500, detail="Trust DB is not loaded")
 
     trust_match = public_trust_match(find_trust_match(payload.app_name, trust_db))
+    # Privacy profiles are descriptive evidence only; they never change the
+    # overall assessment (a profile is not a safety/risk verdict).
+    privacy_db = getattr(request.app.state, "privacy_db", None)
+    privacy_profile = public_privacy_match(
+        find_privacy_match(payload.app_name, privacy_db)
+        if isinstance(privacy_db, dict)
+        else None
+    )
     rust_signals = _compute_rust_signals(
         payload, getattr(request.app.state, "rust_module", None)
     )
     verdict_data: dict[str, Any] = {
         "query": payload.app_name,
         "trust_db_match": trust_match,
+        "privacy_profile": privacy_profile,
         "rust_signals": rust_signals,
         "classifier": {
             "status": "not_implemented",

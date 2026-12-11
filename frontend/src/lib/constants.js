@@ -31,5 +31,3 @@ export const CONFIDENCE_LABELS = Object.freeze({
   heuristic_only: 'Heuristic only',
   none: 'No assessment',
 })
-
-export const SAMPLE_QUERIES = ['Genie', 'Claude', 'ChatGPT', 'Unknown AI assistant']

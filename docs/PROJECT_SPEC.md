@@ -4,7 +4,7 @@
 **Updated:** 2026-12-01  
 **Status:** Product concept and v2 scope documented; Phase 0 scaffold now exists in this repository.
 
-**Scope reconciliation:** The newer [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md) promotes the comparison endpoint/view, trending feed, and plain/technical explanation toggle into planned work. They are not implemented yet. The full weekly Signal-vs-Noise digest, browser extension, screenshot input, and multilingual output remain roadmap items unless the plan changes.
+**Scope reconciliation (updated):** Per [`MASTER_BUILD_PLAN.md`](MASTER_BUILD_PLAN.md), the comparison endpoint/view, trending feed, and plain/technical explanation toggle are **implemented** (Phase 4/5 evidence-first contracts; see `docs/CURRENT_STATUS.md`). The full weekly Signal-vs-Noise digest, browser extension, screenshot input, and multilingual output remain roadmap items unless the plan changes. The classifier and wrapper detector remain unimplemented (Phase 3 closed without training; gate-checked scaffolding only).
 
 ## 1. Product definition
 
@@ -39,7 +39,7 @@ Give a user a useful first-pass assessment in one interaction. Combine evidence 
 
 ### Input
 
-One text field: **“What AI tool did you hear about?”** It can contain an app, model, tool, or a comparison request. The latest Master Build Plan schedules both the single-product verdict and multi-tool comparison; comparison is planned but not implemented.
+One text field: **“What AI tool did you hear about?”** It can contain an app, model, tool, or a comparison request. Both the single-product verdict (`POST /api/verdict`) and the multi-tool comparison (`POST /api/compare`, 2–3 names) are implemented.
 
 ### Verdict card
 
@@ -146,13 +146,13 @@ The latest Master Build Plan schedules a basic trending feed and `GET /api/trend
 
 One uncluttered screen, one query field, and a compact result card with a clear traffic-light verdict. Keep the explanation to a few short sentences and prioritize evidence over a wall of generated text.
 
-#### 3.8 Comparison mode — planned in the Master Build Plan
+#### 3.8 Comparison mode — implemented
 
-“ChatGPT vs Claude vs Gemini” side-by-side comparison for trust, benchmark rank, free access, privacy, and best-fit use case. The latest plan schedules `POST /api/compare` and the comparison screen (Phases 4.4 and 5.6); this feature is planned, not implemented. Sample values in the supplied brief are illustrative and require current verification.
+“ChatGPT vs Claude vs Gemini” side-by-side comparison is implemented as a name-only Trust DB + Privacy DB lookup (`POST /api/compare`, 2–3 distinct names) with a comparison screen. It deliberately computes no classifier score, Rust signal, or combined ranking; benchmark/free-access/best-fit fields from the original brief remain unimplemented. Sample values in the supplied brief are illustrative and require current verification.
 
-#### 3.9 Technical ↔ Plain Language toggle — planned in the Master Build Plan
+#### 3.9 Technical ↔ Plain Language toggle — implemented
 
-The plan schedules plain and technical explanations in the backend and a toggle on the verdict screen (Phases 4.6 and 5.5). This is planned, not implemented; generated explanations must remain grounded in retrieved evidence.
+Plain and technical explanations are implemented in the backend (`explanation.plain` / `explanation.technical`, each independently LLM-generated or deterministically fallen back) with a toggle on the verdict screen (Phases 4.6 and 5.5). Generated explanations must remain grounded in retrieved evidence.
 
 #### 3.10 Additional future work
 
@@ -170,11 +170,11 @@ The plan schedules plain and technical explanations in the backend and a toggle 
 | 4 | Privacy risk scanner | MVP | Curated JSON; policies need dated sources. |
 | 5 | Wrapper detector | MVP | Similarity and pricing signals; qualified wording. |
 | 6 | “Before You Pay” alerts | MVP | Rule-based, only for observed/documented signals. |
-| 7 | Basic trending feed / endpoint | Planned in master plan | Phases 4.5 and 5.4; a full weekly digest is not yet specified. |
+| 7 | Basic trending feed / endpoint | Implemented (degrades gracefully) | `GET /api/trending` (Phases 4.5 and 5.4); Arena rows when available, documented risks otherwise. A full weekly digest is not yet specified. |
 | 8 | Trust verdict card | MVP | Main user-facing synthesis. |
 | 9 | Safer-alternative recommender | MVP | Curated mapping and/or semantic matching. |
-| 10 | X-vs-Y comparison mode | Planned in master plan | Phases 4.4 and 5.6; not implemented. |
-| 11 | Technical ↔ Plain Language toggle | Planned in master plan | Phases 4.6 and 5.5; not implemented. |
+| 10 | X-vs-Y comparison mode | Implemented | `POST /api/compare` + screen (Phases 4.4 and 5.6); Trust DB + Privacy DB name lookup only, no combined score. |
+| 11 | Technical ↔ Plain Language toggle | Implemented | Backend plain/technical explanations + verdict UI toggle (Phases 4.6 and 5.5), with per-mode fallback. |
 | 12 | Screenshot/ad input | Future | Vision model proposed in brief. |
 | 13 | Multilingual output | Future | Hindi, Tamil, and other languages proposed. |
 | 14 | Browser extension | Future | Distribution idea only. |
@@ -200,7 +200,7 @@ Possible signal sources:
 - Benchmark history for model queries.
 - Curated alternative mappings or semantic similarity.
 
-The LLM, if used, should be an explanation layer grounded in these inputs—not the only decision-maker. Do not allow it to invent a privacy policy, price, permission, ranking, or source. The newer Master Build Plan promotes comparison, a trending feed, and the technical/plain-language explanation toggle into planned phases; implementation is still pending, and the full weekly digest remains underspecified.
+The LLM, if used, should be an explanation layer grounded in these inputs—not the only decision-maker. Do not allow it to invent a privacy policy, price, permission, ranking, or source. Comparison, the basic trending feed, and the technical/plain-language toggle are implemented as evidence-only features; the full weekly digest remains underspecified.
 
 ## 6. Proposed record shapes (not final schemas)
 

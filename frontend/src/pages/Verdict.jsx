@@ -148,6 +148,83 @@ function DatabaseMatch({ match }) {
   )
 }
 
+function PrivacySection({ profile }) {
+  if (!profile?.found) {
+    return <p className="muted-copy">No privacy profile is recorded for this name in the Privacy DB.</p>
+  }
+
+  const rows = [
+    ['Training use', profile.training_use],
+    ['Retention', profile.retention],
+    ['Third-party processing', profile.third_party_processing],
+  ]
+
+  return (
+    <div className="match-details">
+      <div className="match-details__title-row">
+        <div>
+          <p className="match-overline">SOURCE-BACKED PROFILE</p>
+          <h3>{profile.match_name}</h3>
+          {profile.vendor && <p className="muted-copy">{profile.vendor}</p>}
+        </div>
+        {Number.isFinite(Number(profile.match_score)) && (
+          <span className="match-score" tabIndex={0} aria-label={`Name match ${Math.round(profile.match_score)} out of 100`}>
+            <BadgeCheck size={15} aria-hidden="true" />
+            Name match {Math.round(profile.match_score)}/100
+          </span>
+        )}
+      </div>
+
+      {profile.product_surface && <p className="match-notes">Surface: {profile.product_surface}</p>}
+      {profile.plan_scope && <p className="match-notes">Plan scope: {profile.plan_scope}</p>}
+
+      {rows.map(([label, section]) => section && (
+        <div className="evidence-subsection" key={label}>
+          <h4>{label}: <strong>{section.status}</strong></h4>
+          {section.summary && <p className="match-notes">{section.summary}</p>}
+        </div>
+      ))}
+
+      {Array.isArray(profile.controls) && profile.controls.length > 0 && (
+        <div className="evidence-subsection">
+          <h4>User controls</h4>
+          <ul className="signal-list">
+            {profile.controls.map((control, index) => (
+              <li key={`${control}-${index}`}>{control}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {Array.isArray(profile.data_types) && profile.data_types.length > 0 && (
+        <div className="evidence-subsection">
+          <h4>Data types in scope</h4>
+          <div className="tag-row">
+            {profile.data_types.map((type) => (
+              <Badge className="pattern-tag" key={type} variant="secondary">{type}</Badge>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {profile.source_url && (
+        <p className="match-notes">
+          Source:{' '}
+          <a href={profile.source_url} target="_blank" rel="noreferrer">
+            {profile.source_title || profile.source_url}
+          </a>
+          {profile.checked_at ? ` (checked ${profile.checked_at})` : ''}
+        </p>
+      )}
+      {profile.notes && <p className="match-notes">{profile.notes}</p>}
+      <p className="identity-caveat">
+        This profile is a dated, source-backed snapshot for the stated plan/surface.
+        It is not a safety rating or privacy certification, and current behavior may differ.
+      </p>
+    </div>
+  )
+}
+
 function SignalCard({ title, signal, missingText, valueName, children }) {
   const status = signal?.status || 'unavailable'
   return (
@@ -293,6 +370,7 @@ export default function Verdict() {
   const explanation = result.explanation || {}
   const activeExplanation = explanation[explanationMode] || {}
   const match = result.trust_db_match || { found: false }
+  const privacy = result.privacy_profile || { found: false }
 
   return (
     <div className="verdict-page">
@@ -344,6 +422,21 @@ export default function Verdict() {
             </CardHeader>
             <CardContent>
               <DatabaseMatch match={match} />
+            </CardContent>
+          </Card>
+
+          <Card className="content-card">
+            <CardHeader className="content-card__header">
+              <div>
+                <p className="section-kicker">PRIVACY DATABASE</p>
+                <CardTitle>Privacy Profile</CardTitle>
+              </div>
+              {privacy.found && (
+                <Badge variant="outline" className="badge-identity">Source-backed profile</Badge>
+              )}
+            </CardHeader>
+            <CardContent>
+              <PrivacySection profile={privacy} />
             </CardContent>
           </Card>
 

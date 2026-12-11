@@ -43,16 +43,16 @@ Python API — FastAPI + Uvicorn + Pydantic
 
 ## 2. Product scope alignment
 
-The supplied architecture depicts three screens and four API routes. The later Master Build Plan explicitly schedules several capabilities that the earlier v2 product spec called future work. They are now **planned**, not implemented; the expanded scope still needs a realistic time/cutline review:
+The supplied architecture depicts three screens and four API routes. The Master Build Plan scheduled several capabilities that the earlier v2 product spec called future work. Status today (per `docs/CURRENT_STATUS.md`): verdict, comparison, trending, and the Technical ↔ Plain Language toggle are **implemented** under the Phase 4/5 evidence-first contracts; the classifier and wrapper detector remain **not implemented** (Phase 3 closed without training — gate-checked scaffolding only). The expanded scope still needs a realistic time/cutline review:
 
-| Capability | Earlier v2 status | Latest master-plan status | Planned item |
+| Capability | Earlier v2 status | Current status | Item |
 |---|---|---|---|
-| Single query → verdict | MVP | Planned core | Home/verdict screens; `/api/verdict`. |
-| Benchmark trend/chart | MVP only where data is available | Planned, data-dependent | Mini chart on verdict page. |
-| X-vs-Y comparison | Future | Planned | `/api/compare`, Screen 3 (Phases 4.4 and 5.6). |
-| Basic trending feed | Future | Planned | `/api/trending`, Home feed (Phases 4.5 and 5.4); a full weekly digest is not specified. |
-| Technical ↔ Plain Language toggle | Future | Planned | Backend explanations and verdict UI (Phases 4.6 and 5.5). |
-| Rust text scorer | Newly proposed | Planned | Phase 2 module, then Phase 4.7 integration; keep only if useful and buildable. |
+| Single query → verdict | MVP | Implemented | Home/verdict screens; `/api/verdict`. |
+| Benchmark trend/chart | MVP only where data is available | Partial (trending feed only) | Trending feed on home; no per-verdict chart. |
+| X-vs-Y comparison | Future | Implemented (name lookup only) | `/api/compare`, Compare screen (Phases 4.4 and 5.6). |
+| Basic trending feed | Future | Implemented (graceful degradation) | `/api/trending`, Home feed (Phases 4.5 and 5.4); a full weekly digest is not specified. |
+| Technical ↔ Plain Language toggle | Future | Implemented | Backend explanations and verdict UI (Phases 4.6 and 5.5). |
+| Rust text scorer | Newly proposed | Implemented | `compass_core` PyO3 extension (Phase 2 module, Phase 4.7 integration); built/verified via maturin in the local venv. |
 
 The sample tool names, scores, prices, ranks, and privacy statements in the screen mockups are illustrative, not verified product findings.
 
@@ -77,8 +77,8 @@ The notes cite “Shadcn Admin by satnaing,” a star count, and several version
 ### Proposed screens
 
 1. **Home / verdict input:** brand/header, one input (“type a name, paste a link”), Check It action, sample queries, Cmd+K, and a trending feed. The latest Master Build Plan schedules the feed; the data source/refresh rules still need definition.
-2. **Verdict card:** verdict badge, risk score bar, evidence-backed reasons, safer alternative, privacy card, benchmark chart, and the planned Technical ↔ Plain Language control. The mock `ChatGenie Pro` score of 87 and related details are placeholders.
-3. **Comparison view:** side-by-side trust, benchmark, free-tier, privacy, and best-for fields. The supplied ChatGPT/Claude/Gemini ELO and privacy cells are mock values; verify every cell before use. Comparison is scheduled in the latest build plan but is not implemented.
+2. **Verdict card:** verdict badge, evidence-backed reasons, privacy profile card (Privacy DB), heuristic signal cards, and the Technical ↔ Plain Language control. There is no combined risk-score bar or benchmark chart in the evidence-first build; the classifier/wrapper sections remain not assessed. The mock `ChatGenie Pro` score of 87 and related details are placeholders.
+3. **Comparison view:** side-by-side Trust DB match and Privacy DB profile (training use, retention, third-party processing, controls, source) per tool. The supplied ChatGPT/Claude/Gemini ELO and privacy cells are mock values; verify every cell before use. Comparison is implemented as a name-only lookup with no combined score.
 
 ### Proposed shadcn/ui components
 
@@ -135,7 +135,7 @@ This is a contract sketch, not a validated schema. Add evidence references, chec
 
 #### `POST /api/compare`
 
-Request: `{"tools":["ChatGPT","Claude","Gemini"]}`. Response: a list of comparable product records. Scheduled in Master Build Plan Phase 4.4; endpoint remains a placeholder until implemented.
+Request: `{"tools":["ChatGPT","Claude","Gemini"]}`. Response: per-tool Trust DB match plus Privacy DB profile. Implemented in Phase 4.4 as a name-only lookup (no classifier/Rust score).
 
 #### `GET /api/trending`
 
@@ -257,7 +257,7 @@ The proposed CSV contains 50–80 labeled app entries and engineered features. K
 - `react` / `react-dom` 19.x; `react-router-dom` 7.x.
 - Vite, React plugin, TypeScript 5.x.
 - Tailwind CSS 4.x and its Vite integration.
-- Recharts, TanStack Table 8.x.
+- Recharts and TanStack Table were removed from `frontend/package.json` as unused (the UI deliberately uses cards, not charts/tables); `table.jsx` was deleted. The rows above describe the original proposal, not the current build.
 - Radix UI packages and common shadcn helpers (`class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`).
 - Axios for HTTP.
 

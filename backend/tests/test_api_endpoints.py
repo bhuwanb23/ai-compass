@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.utils import llm_client
 from backend.app.utils.arena_client import _extract_rows, _normalize_rows
+from backend.app.utils.privacy_db_loader import find_privacy_match, load_privacy_db
 from backend.app.utils.trust_db_loader import find_trust_match, load_trust_db
 
 verdict_route = importlib.import_module("backend.app.routers.verdict")
@@ -55,6 +56,7 @@ def test_health_reports_trust_db_entry_count_and_unimplemented_components(client
     body = response.json()
     assert body["status"] == "ok"
     assert body["trust_db_entries"] == 30
+    assert body["privacy_db_entries"] == 25
     assert body["classifier"] == "not_implemented"
     assert body["wrapper_detector"] == "not_implemented"
     assert body["rust_module"] in {"loaded", "unavailable"}
@@ -309,6 +311,11 @@ def test_gemini_explanation_falls_back_per_call(monkeypatch: pytest.MonkeyPatch)
         GenerativeModel=lambda _model: FakeModel(),
     )
     monkeypatch.setattr(llm_client.settings, "gemini_api_key", "configured-test-key")
+    # Fake the parent package too: `import google.generativeai` resolves the
+    # submodule through the parent package attribute, so replacing only the
+    # sys.modules submodule entry is not enough when the real SDK is absent.
+    fake_google = SimpleNamespace(generativeai=fake_genai)
+    monkeypatch.setitem(sys.modules, "google", fake_google)
     monkeypatch.setitem(sys.modules, "google.generativeai", fake_genai)
 
     context = {
@@ -325,3 +332,54 @@ def test_gemini_explanation_falls_back_per_call(monkeypatch: pytest.MonkeyPatch)
     assert plain_text.startswith("A cautious")
     assert technical_source == "fallback"
     assert "insufficient_evidence" in technical_text
+
+
+def test_verdict_includes_privacy_profile_for_known_product(client):
+    response = client.post("/api/verdict", json={"app_name": "Claude"})
+
+    assert response.status_code == 200
+    profile = response.json()["privacy_profile"]
+    assert profile["found"] is True
+    assert profile["match_name"] == "Claude"
+    assert profile["match_score"] > 80
+    assert profile["record_id"] == "anthropic-claude-consumer"
+    assert profile["training_use"]["status"] == "conditional"
+    assert "opt" in profile["training_use"]["summary"].lower()
+    assert profile["retention"]["status"]
+    assert profile["source_url"].startswith("https://")
+    assert profile["controls"]
+
+
+def test_verdict_privacy_profile_empty_for_unknown_and_scam_names(client):
+    for name in ("Genie", "Unlisted Widget 9385"):
+        response = client.post("/api/verdict", json={"app_name": name})
+        profile = response.json()["privacy_profile"]
+        assert profile["found"] is False
+        assert profile["match_name"] is None
+        assert profile["training_use"] is None
+        assert profile["controls"] == []
+
+
+def test_compare_includes_per_tool_privacy_profiles(client):
+    response = client.post("/api/compare", json={"tools": ["Genie", "ChatGPT"]})
+
+    assert response.status_code == 200
+    rows = response.json()["results"]
+    assert rows[0]["privacy_profile"]["found"] is False
+    assert rows[1]["privacy_profile"]["found"] is True
+    assert rows[1]["privacy_profile"]["match_name"] == "ChatGPT"
+
+
+def test_privacy_loader_matches_aliases_and_strict_cutoff():
+    privacy_db = load_privacy_db()
+
+    alias_match = find_privacy_match("Le Chat", privacy_db)
+    assert alias_match is not None
+    assert alias_match["match_name"].startswith("Mistral Vibe")
+    assert alias_match["match_score"] > 80
+
+    isolated_db = {"profiles": [{"product_name": "Chat GBT"}]}
+    # WRatio for this pair is exactly 80; strict >80 must not associate them.
+    assert find_privacy_match("ChatGPT", isolated_db) is None
+    assert find_privacy_match("NoSuch Product 734", privacy_db) is None
+    assert find_privacy_match("   ", privacy_db) is None

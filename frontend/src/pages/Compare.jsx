@@ -33,6 +33,12 @@ function CompareSkeletons({ count }) {
 
 function MatchCard({ result }) {
   const match = result.trust_db_match || { found: false }
+  const privacy = result.privacy_profile || { found: false }
+  const privacyRows = [
+    ['Training use', privacy.training_use],
+    ['Retention', privacy.retention],
+    ['Third-party processing', privacy.third_party_processing],
+  ].filter(([, section]) => section)
   const type = match.match_type
   const isHistoricalRisk = type === 'scam'
   const isIdentityMatch = type === 'legit'
@@ -100,6 +106,44 @@ function MatchCard({ result }) {
             )}
           </>
         )}
+        <div className="compare-subsection">
+          <h4>Privacy profile</h4>
+          {!privacy.found ? (
+            <p className="muted-copy">No privacy profile is recorded for this name.</p>
+          ) : (
+            <>
+              <p className="compare-match-name">
+                Matched profile: <strong>{privacy.match_name}</strong>
+                {privacy.vendor ? ` (${privacy.vendor})` : ''}
+              </p>
+              {privacy.plan_scope && <p className="muted-copy">Plan scope: {privacy.plan_scope}</p>}
+              {privacyRows.map(([label, section]) => (
+                <p className="match-notes" key={label}>
+                  <strong>{label} — {section.status}:</strong> {section.summary}
+                </p>
+              ))}
+              {Array.isArray(privacy.controls) && privacy.controls.length > 0 && (
+                <ul className="compare-source-list">
+                  {privacy.controls.map((control, index) => (
+                    <li key={`${control}-${index}`}>{control}</li>
+                  ))}
+                </ul>
+              )}
+              {privacy.source_url && (
+                <p className="muted-copy">
+                  Source:{' '}
+                  <a href={privacy.source_url} target="_blank" rel="noreferrer">
+                    {privacy.source_title || privacy.source_url}
+                  </a>
+                  {privacy.checked_at ? ` (checked ${privacy.checked_at})` : ''}
+                </p>
+              )}
+              <p className="identity-caveat">
+                Dated source-backed snapshot for the stated plan/surface — not a privacy certification.
+              </p>
+            </>
+          )}
+        </div>
       </CardContent>
     </Card>
   )
@@ -160,7 +204,7 @@ export default function Compare() {
         <div className="page-intro__icon"><Scale size={22} aria-hidden="true" /></div>
         <p className="section-kicker">SIDE-BY-SIDE LOOKUP</p>
         <h1>Compare AI Tools</h1>
-        <p>Compare documented Trust DB records only. No classifier or combined score is computed.</p>
+        <p>Compare documented Trust DB and Privacy DB records only. No classifier or combined score is computed.</p>
       </section>
 
       <Card className="compare-form-card">
