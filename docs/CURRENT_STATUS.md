@@ -1,7 +1,7 @@
 # AI Compass — Current Status
 
 **Snapshot date:** 2026-12-11 (third session; builds on commit `b5cbfe5` plus this session's uncommitted changes)
-**HEAD commit:** `b5cbfe5` — "chore: All completable missing parts are now done..." (on `main`, ahead of origin by 2)
+**HEAD commit:** `33f166c` (on `main`, pushed — `origin/main` in sync, working tree clean)
 **One-line summary:** Phases 0–2 and 4–5 are implemented and the evidence-first prototype runs end-to-end (Genie → documented risk, Claude → identity-only, both with a scoped Privacy DB profile served). Phase 3 (ML training) remains closed by design with gate-checked scaffolding. This session additionally: fixed the Arena client (service moved to a versioned path; current snapshot is broken upstream, so dated snapshots are served and honestly labelled — verified live, 2026-10-01 snapshot), migrated the LLM client to `google-genai`, refreshed all Python pins to the tested Python 3.13 set, extracted a real shared `fuzzy_match.py` used by both DB loaders, added `pytest.ini` so tests run reliably from the repo root, completed a Phase 6 QA pass (API timing/edges + Chrome desktop/mobile screenshots), and added deployment/CI scaffolding (Dockerfiles, compose, GitHub Actions — images not buildable on this machine, CI becomes the verifier). Phases 7–9 (hosted deploy, demo/Devpost submission) are still not done; the early `brag` video assets exist.
 
 ---
