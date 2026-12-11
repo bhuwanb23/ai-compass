@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <defs><linearGradient id="s" x1="120" y1="50" x2="365" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#E9F8F4"/><stop offset="1" stop-color="#C9EBE4"/></linearGradient></defs>
+  <rect x="10" y="10" width="460" height="340" rx="24" fill="#F9FDFC" stroke="#DCE9EB"/>
+  <circle cx="240" cy="155" r="103" fill="url(#s)" opacity=".8"/><circle cx="240" cy="155" r="82" stroke="#70BDAF" stroke-opacity=".4" stroke-dasharray="4 7"/>
+  <path d="M240 83 308 110v48c0 54-30 88-68 106-38-18-68-52-68-106v-48l68-27Z" fill="#174F61"/>
+  <path d="m208 159 21 21 43-49" stroke="#B8E6DD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="52" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">PRIVACY SIGNALS</text>
+  <text x="40" y="313" fill="#172C3F" font-family="Arial, sans-serif" font-size="20" font-weight="700">Ask what happens to your data.</text>
+  <text x="40" y="333" fill="#718390" font-family="Arial, sans-serif" font-size="11">Retention, training, sharing, and permissions.</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" fill="none">
+  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#17384A" flood-opacity=".1"/></filter></defs>
+  <rect x="10" y="10" width="740" height="410" rx="24" fill="#FCFDFD" stroke="#DCE9EB"/>
+  <text x="40" y="52" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">HOW TO READ A VERDICT</text>
+  <text x="40" y="80" fill="#172C3F" font-family="Arial, sans-serif" font-size="21" font-weight="700">Assessment is layered, not magical.</text>
+  <g filter="url(#s)">
+    <path d="M86 135h432l78 47-78 47H86l-78-47 78-47Z" fill="#E9F5F2" stroke="#B8DCD5"/>
+    <text x="58" y="178" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700">LAYER 01</text><text x="170" y="181" fill="#174F61" font-family="Arial, sans-serif" font-size="17" font-weight="700">Observed evidence</text>
+    <path d="M86 203h432l78 47-78 47H86L8 250l78-47Z" fill="#D9EFEA" stroke="#A9D3CA"/>
+    <text x="58" y="256" fill="#55717C" font-family="Arial, sans-serif" font-size="10" font-weight="700">LAYER 02</text><text x="170" y="259" fill="#174F61" font-family="Arial, sans-serif" font-size="17" font-weight="700">Independent signals</text>
+    <path d="M86 271h432l78 47-78 47H86L8 318l78-47Z" fill="#174F61" stroke="#174F61"/>
+    <text x="58" y="324" fill="#B8E6DD" font-family="Arial, sans-serif" font-size="10" font-weight="700">LAYER 03</text><text x="170" y="327" fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Human-readable direction</text>
+  </g>
+  <path d="M650 160v205" stroke="#D0E1E1" stroke-dasharray="4 6"/><circle cx="650" cy="160" r="5" fill="#43B9A3"/><circle cx="650" cy="263" r="5" fill="#43B9A3"/><circle cx="650" cy="365" r="5" fill="#43B9A3"/>
+  <text x="670" y="164" fill="#70828D" font-family="Arial, sans-serif" font-size="10">facts</text><text x="670" y="267" fill="#70828D" font-family="Arial, sans-serif" font-size="10">prompts</text><text x="670" y="369" fill="#70828D" font-family="Arial, sans-serif" font-size="10">context</text>
+</svg>
