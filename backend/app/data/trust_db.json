@@ -1,12 +1,105 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01",
+  "checked_at": "2026-12-11",
   "record_semantics": {
-    "known_scams": "Historical, source-backed fleeceware-like reports only. This bucket is not a legal fraud finding or a current-status claim.",
+    "known_scams": "Historical, source-backed risk records: fleeceware-like app reports and regulator actions (complaints, consent orders) about AI products. Settlements may not include an admission of wrongdoing. This bucket is not a current-status claim about any product today.",
     "known_legit": "Official product identity confirmed only. This is not a safety, privacy, or quality certification.",
     "dark_pattern_taxonomy": "AI Compass project-authored multi-label taxonomy; labels describe evidence-backed behaviors, not legal conclusions."
   },
   "known_scams": [
+    {
+      "record_id": "ftc-2024-donotpay",
+      "app_name": "DoNotPay",
+      "vendor": "DoNotPay, Inc.",
+      "aliases": ["Do Not Pay"],
+      "platform": "Web subscription service",
+      "store_identifier": null,
+      "historical_status": "ftc_final_consent_order_2025",
+      "current_status": "unknown",
+      "pattern_ids": ["DP11"],
+      "observed_terms_as_reported": "FTC alleged DoNotPay marketed its service as \u201cthe world\u2019s first robot lawyer\u201d and as a substitute for a human lawyer without testing that claim, and that a website law-violation feature did not work as advertised. The final order (February 11, 2025) requires $193,000 in monetary relief, notice to consumers who subscribed between 2021 and 2023, and bars unsupported claims that the service operates like a human lawyer.",
+      "evidence": [
+        {
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+          "source_title": "FTC Finalizes Order with DoNotPay That Prohibits Deceptive \u2018AI Lawyer\u2019 Claims, Imposes Monetary Relief, and Requires Notice to Past Subscribers",
+          "published_at": "2025-02-11",
+          "checked_at": "2026-12-11",
+          "scope": "Regulator account of the settled allegations and final order terms; not a current-status finding about the service."
+        },
+        {
+          "source_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay",
+          "source_title": "DoNotPay \u2014 Federal Trade Commission case page",
+          "published_at": "2024-09-25",
+          "checked_at": "2026-12-11",
+          "scope": "Case docket listing the complaint, consent agreement and finalized order."
+        }
+      ],
+      "notes": [
+        "Consent order: the company settled the allegations and this record is not proof of current conduct. The FTC matter concerned a service the company has said was discontinued."
+      ]
+    },
+    {
+      "record_id": "ftc-2024-accessibe",
+      "app_name": "accessiBe",
+      "vendor": "accessiBe Inc. / accessiBe Ltd.",
+      "aliases": ["accessWidget"],
+      "platform": "Web accessibility plug-in",
+      "store_identifier": null,
+      "historical_status": "ftc_final_consent_order_2025",
+      "current_status": "unknown",
+      "pattern_ids": ["DP11", "DP10"],
+      "observed_terms_as_reported": "FTC alleged accessiBe misrepresented accessWidget\u2019s AI as able to make any website compliant with WCAG, and that third-party articles formatted as impartial reviews did not disclose the company\u2019s material connections. The order (final April 2025) requires $1 million for consumer refunds, bars unsupported compliance claims and requires clear disclosure of unexpected material connections.",
+      "evidence": [
+        {
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-order-requires-online-marketer-pay-1-million-deceptive-claims-its-ai-product-could-make-websites",
+          "source_title": "FTC Order Requires Online Marketer to Pay $1 Million for Deceptive Claims that its AI Product Could Make Websites Compliant with Accessibility Guidelines",
+          "published_at": "2025-01-03",
+          "checked_at": "2026-12-11",
+          "scope": "Regulator account of the settled allegations and order terms; the order carries force of law for future conduct only."
+        },
+        {
+          "source_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2223156-accessibe-inc",
+          "source_title": "accessiBe Inc. \u2014 Federal Trade Commission case page",
+          "published_at": null,
+          "checked_at": "2026-12-11",
+          "scope": "Docket confirms the order was approved as final in April 2025."
+        }
+      ],
+      "notes": [
+        "Consent order settling allegations; not a current-status finding about the product."
+      ]
+    },
+    {
+      "record_id": "ftc-2024-evolv-express",
+      "app_name": "Evolv Express",
+      "vendor": "Evolv Technologies Holdings, Inc.",
+      "aliases": ["Evolv Technologies"],
+      "platform": "Venue security screening system",
+      "store_identifier": null,
+      "historical_status": "ftc_stipulated_order_2024",
+      "current_status": "unknown",
+      "pattern_ids": ["DP11"],
+      "observed_terms_as_reported": "FTC alleged false or unsupported claims that the AI-powered Evolv Express screening system detected all weapons, ignored harmless personal items and outperformed metal detectors. The stipulated order entered December 5, 2024 bans unsupported claims about weapons detection and gives certain K-12 customers a contract cancellation right; there was no monetary relief.",
+      "evidence": [
+        {
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/11/ftc-takes-action-against-evolv-technologies-deceiving-users-about-its-ai-powered-security-screening",
+          "source_title": "FTC Takes Action Against Evolv Technologies for Deceiving Users About its AI-Powered Security Screening Systems",
+          "published_at": "2024-11-26",
+          "checked_at": "2026-12-11",
+          "scope": "Regulator account of the allegations and proposed settlement; not a current-status finding."
+        },
+        {
+          "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/EVOLVORDERFILED.pdf",
+          "source_title": "Stipulated Order for Permanent Injunction and Other Relief (Evolv Technologies)",
+          "published_at": "2024-12-05",
+          "checked_at": "2026-12-11",
+          "scope": "Primary court filing entered in the U.S. District Court for the District of Massachusetts."
+        }
+      ],
+      "notes": [
+        "The company publicly disagreed with the allegations and admitted no wrongdoing. Not a current-status finding about the system."
+      ]
+    },
     {
       "record_id": "sophos-2023-chat-GBT-android",
       "app_name": "Chat GBT",
@@ -199,6 +292,18 @@
     {"id":"DP07","label":"nagging","definition":"Repeated prompts interrupt normal use to push subscription, permissions, reviews, or another action.","minimum_evidence":"Direct observation or dated report documenting repetition and context.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
     {"id":"DP08","label":"coerced_action","definition":"An unrelated action such as rating/reviewing or subscribing is pressured or required to access ordinary functionality.","minimum_evidence":"Direct observation or dated evidence that the action gates or interrupts access.","source_basis":["DARKFLEECE subscription UI concepts","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
     {"id":"DP09","label":"privacy_choice_manipulation","definition":"Consent, tracking, or privacy controls materially nudge users toward broader data use or make refusal difficult.","minimum_evidence":"The relevant consent UI/settings and choice architecture; a permission request alone is insufficient.","source_basis":["AI Compass project-authored taxonomy inspired by deceptive UI research","Sophos X-Ops historical reports"],"source_urls":["https://www.usenix.org/conference/usenixsecurity24/presentation/yue","https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
-    {"id":"DP10","label":"deceptive_social_proof","definition":"Reviews, ratings, testimonials, or popularity indicators are fabricated, manipulated, or presented deceptively.","minimum_evidence":"Evidence of fabrication/manipulation; a high rating or suspicious-looking review pattern alone is insufficient.","source_basis":["Sophos X-Ops historical reports","AI Compass project-authored taxonomy"],"source_urls":["https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]}
+    {"id":"DP10","label":"deceptive_social_proof","definition":"Reviews, ratings, testimonials, or popularity indicators are fabricated, manipulated, or presented deceptively.","minimum_evidence":"Evidence of fabrication/manipulation; a high rating or suspicious-looking review pattern alone is insufficient.","source_basis":["Sophos X-Ops historical reports","AI Compass project-authored taxonomy"],"source_urls":["https://www.sophos.com/en-us/blog/fleecegpt-mobile-apps-target-ai-curious-to-rake-in-cash"]},
+    {
+      "id": "DP11",
+      "label": "unsubstantiated_capability_claims",
+      "definition": "Marketing asserts a specific AI capability (accuracy, compliance, professional replacement, detection performance) that the seller did not substantiate with evidence proportionate to the claim.",
+      "minimum_evidence": "A regulator's complaint or order, or independent testing, that directly addresses the claim; promotional language alone is insufficient.",
+      "source_basis": ["FTC AI-claims enforcement actions 2024-2025", "AI Compass project-authored taxonomy"],
+      "source_urls": [
+        "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes",
+        "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-order-requires-online-marketer-pay-1-million-deceptive-claims-its-ai-product-could-make-websites"
+      ]
+    }
+
   ]
 }

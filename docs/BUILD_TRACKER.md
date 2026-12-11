@@ -94,7 +94,7 @@ Phase 3 is explicitly closed for this prototype without training. This is not a 
 
 | Item | Status | Evidence / limits |
 |---|---|---|
-| 4.1 FastAPI, CORS, startup, health | Complete | App title/version set; CORS reads configured origins; startup loads both Trust DB groups and fails if the file/data is missing or invalid; `/api/health` reports 30 Trust DB records and implementation states. |
+| 4.1 FastAPI, CORS, startup, health | Complete | App title/version set; CORS reads configured origins; startup loads both Trust DB groups and fails if the file/data is missing or invalid; `/api/health` reports 33 Trust DB records and implementation states. |
 | 4.2 Model loader | Intentionally not implemented | Phase 3 is closed without training; no joblib model or sentence-transformer is loaded. |
 | 4.3 `POST /api/verdict` | Complete for approved scope | Trust DB match and independent Rust heuristic signals retain statuses/input provenance. Non-exact name matches require informative token overlap to avoid matches based only on generic terms such as “assistant.” Missing inputs are `insufficient_input`; there is no combined score/probability. Classifier/wrapper statuses remain `not_implemented`. |
 | 4.4 `POST /api/compare` | Complete for approved scope | Validates two or three distinct names and returns Trust DB lookup results only. |

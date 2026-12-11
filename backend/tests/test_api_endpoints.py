@@ -55,7 +55,7 @@ def test_health_reports_trust_db_entry_count_and_unimplemented_components(client
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["trust_db_entries"] == 30
+    assert body["trust_db_entries"] == 33
     assert body["privacy_db_entries"] == 25
     assert body["classifier"] == "not_implemented"
     assert body["wrapper_detector"] == "not_implemented"
@@ -241,7 +241,7 @@ def test_trending_returns_documented_risks_when_arena_is_unavailable(
     body = response.json()
     assert body["top_models"] == []
     assert body["top_models_status"] == "unavailable_or_empty"
-    assert len(body["documented_risks"]) == 5
+    assert len(body["documented_risks"]) == 8
     assert all(item["risk_status"] == "unknown" for item in body["documented_risks"])
 
 

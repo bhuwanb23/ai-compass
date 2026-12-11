@@ -78,9 +78,10 @@ fully with no API key.
   identities, and Arena AI leaderboard context. When upstream's current
   leaderboard is unavailable, rows are served as a **date-labelled snapshot
   (2026-10-01)** instead of being passed off as live data.
-- **Evidence you can audit** — 30 Trust DB records (5 historical scam
-  reports + 25 official identities) and 25 Privacy DB profiles, each with
-  provenance (source, date, scope). Startup fails loudly if a database is
+- **Evidence you can audit** — 33 Trust DB records (8 historical risk
+  records: 5 app-store reports plus 3 FTC actions against AI products, and
+  25 official identities) and 25 Privacy DB profiles, each with provenance
+  (source, date, scope). Startup fails loudly if a database is
   missing or invalid.
 - **Guarded matching** — fuzzy name matching requires a score strictly
   above 80 **and** a shared distinctive (non-generic) token, so "AI Photo
@@ -88,9 +89,10 @@ fully with no API key.
 - **Privacy-aware by design** — privacy profiles are descriptive evidence
   only; they never inflate or deflate the overall assessment.
 
-Try it with: `Genie` (→ `documented_risk`), `Claude` (→
-`documented_legitimate` + privacy profile), or any unknown tool name
-(→ `signals_only` / `insufficient_evidence`).
+Try it with: `Genie` (→ `documented_risk`, app-store report) or `DoNotPay`
+(→ `documented_risk`, FTC final order — shows the regulator-action records),
+`Claude` (→ `documented_legitimate` + privacy profile), or any unknown tool
+name (→ `signals_only` / `insufficient_evidence`).
 
 ### Technologies Used
 

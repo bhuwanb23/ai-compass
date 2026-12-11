@@ -38,15 +38,17 @@ def main() -> None:
     privacy = read_json(PRIVACY_PATH)
     tax = trust.get("dark_pattern_taxonomy", [])
     tax_ids = [item.get("id") for item in tax]
-    if len(tax) != 10 or len(set(tax_ids)) != 10:
-        fail(f"taxonomy must have exactly 10 unique IDs; found {len(tax)} records")
-    if set(tax_ids) != {f"DP{i:02d}" for i in range(1, 11)}:
-        fail("taxonomy IDs must be DP01 through DP10")
+    if len(tax) != 11 or len(set(tax_ids)) != 11:
+        fail(f"taxonomy must have exactly 11 unique IDs; found {len(tax)} records")
+    if set(tax_ids) != {f"DP{i:02d}" for i in range(1, 12)}:
+        fail("taxonomy IDs must be DP01 through DP11")
 
     known_scams = trust.get("known_scams", [])
     if not known_scams:
         fail("expected source-backed historical examples in known_scams")
     for record in known_scams:
+        if not record.get("record_id") or not record.get("app_name"):
+            fail("every historical record needs a record_id and app_name")
         if record.get("current_status") != "unknown":
             fail(f"historical record {record.get('record_id')} must not imply current status")
         if not record.get("evidence") or not all(e.get("source_url") for e in record["evidence"]):
@@ -119,8 +121,8 @@ def main() -> None:
         if row["free_trial_flag"] not in {"", "true", "false", "unknown"}:
             fail(f"invalid free_trial_flag in {row['record_id']}")
 
-    print("PASS: trust_db.json parses; 5 historical source-backed examples remain current-status unknown.")
-    print("PASS: trust_db.json contains 25 product identities (risk not assessed) and 10 unique taxonomy IDs.")
+    print(f"PASS: trust_db.json parses; {len(known_scams)} historical source-backed examples remain current-status unknown.")
+    print(f"PASS: trust_db.json contains 25 product identities (risk not assessed) and {len(tax)} unique taxonomy IDs.")
     print("PASS: privacy_db.json parses; all 25 records carry source/date and explicit retention/provider scope.")
     print("PASS: CSV has exactly 24 columns and 60 synthetic smoke-test rows (20 risk / 25 non_risk / 15 unknown).")
     print("NOTICE: This fixture is synthetic only. Do not train or report classifier metrics from it.")

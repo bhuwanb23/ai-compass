@@ -34,7 +34,7 @@ AI tools are sold with superlatives and scored by black boxes. AI Compass takes 
 | | Typical AI "checker" | AI Compass |
 |---|---|---|
 | Verdict | Single 0–100 score from a model | 4 evidence states — `documented_risk`, `documented_legitimate`, `signals_only`, `insufficient_evidence` — no invented score |
-| Evidence | Hidden training data | Curated Trust DB (30 records) + Privacy DB (25 profiles), each with source, date, and scope |
+| Evidence | Hidden training data | Curated Trust DB (33 records) + Privacy DB (25 profiles), each with source, date, and scope |
 | Heuristics | Baked into the score | 3 independent Rust signals (buzzword density, pricing dark patterns, permission anomalies) shown as review *prompts*, never findings |
 | Missing data | Confident guess | Explicit "unknown" — gaps stay visible |
 | Leaderboard | "Live" ranks, stale data | Arena rows labelled with their snapshot date when upstream's current board is unavailable |
@@ -57,7 +57,7 @@ Every verdict keeps its layers separate and visible:
 
 | Layer | Source | What it can (and cannot) do |
 |---|---|---|
-| **Trust DB identity match** | 5 historical scam reports + 25 official-product identities | Matches name/aliases only when the fuzzy score is **strictly > 80** and shares a distinctive (non-generic) token. Historical records stay `current_status: unknown`. Identity ≠ safety certification. |
+| **Trust DB identity match** | 8 historical risk records (5 app reports + 3 regulator actions) + 25 official-product identities | Matches name/aliases only when the fuzzy score is **strictly > 80** and shares a distinctive (non-generic) token. Historical records stay `current_status: unknown`. Identity ≠ safety certification. |
 | **Privacy profile** | 25 plan-/surface-scoped profiles | Descriptive evidence (training use, retention, third-party processing + controls). **Never changes the overall assessment.** |
 | **Rust heuristic signals** | `compass_core` (PyO3) on supplied text only | Buzzword density, pricing dark-pattern prompts, permission review flags. Raw review cues — not probabilities, not findings. |
 | **Explanation** | Gemini 2.0 Flash (`google-genai`) or fallback | Plain + technical views generated from the retrieved evidence; without `GEMINI_API_KEY`, a deterministic evidence-only text is used instead. |
