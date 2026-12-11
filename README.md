@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/tests-62%20passed-brightgreen" alt="62 backend tests passing" />
   <img src="https://img.shields.io/badge/python-3.13-blue" alt="Python 3.13" />
   <img src="https://img.shields.io/badge/frontend-React%2019%20%2B%20Vite%208-61dafb" alt="React 19 + Vite 8" />
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" />
   <img src="https://img.shields.io/badge/rust-PyO3%20%2B%20maturin-dea584" alt="Rust extension via PyO3" />
 </p>
 
