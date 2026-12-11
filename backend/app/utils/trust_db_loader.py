@@ -7,60 +7,21 @@ product identities remain risk_status=not_assessed.
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any, Mapping
 
-from rapidfuzz import fuzz
-
 from .config import BACKEND_ROOT, settings
-
-DEFAULT_MATCH_THRESHOLD = 80.0
-_GENERIC_NAME_TOKENS = frozenset(
-    {
-        "ai",
-        "app",
-        "apps",
-        "assistant",
-        "bot",
-        "chat",
-        "chatbot",
-        "model",
-        "models",
-        "mobile",
-        "official",
-        "the",
-        "tool",
-        "tools",
-    }
+from .fuzzy_match import (
+    best_fuzzy_match,
+    candidate_names,
+    has_informative_token_overlap as _has_informative_token_overlap,
 )
 
+DEFAULT_MATCH_THRESHOLD = 80.0
 
-def _informative_name_tokens(value: str) -> set[str]:
-    """Strip generic product-category words used by many unrelated listings."""
-    return {
-        token
-        for token in re.findall(r"[a-z0-9]+", value.casefold())
-        if token not in _GENERIC_NAME_TOKENS and not token.isdigit()
-    }
-
-
-def _has_informative_token_overlap(query: str, candidate: str) -> bool:
-    """Require a distinctive name token for fuzzy matches, not category words."""
-    query_tokens = _informative_name_tokens(query)
-    candidate_tokens = _informative_name_tokens(candidate)
-    if query_tokens & candidate_tokens:
-        return True
-
-    # Permit a one-character typo in a distinctive token without allowing a
-    # shared generic term such as "assistant" to associate unrelated products.
-    return any(
-        len(query_token) >= 4
-        and len(candidate_token) >= 4
-        and fuzz.ratio(query_token, candidate_token) >= 90
-        for query_token in query_tokens
-        for candidate_token in candidate_tokens
-    )
+# The matching policy (generic-token guard + WRatio capped by token-set
+# ratio) lives in fuzzy_match.py and is shared with privacy_db_loader.py.
+# _has_informative_token_overlap is re-exported here for compatibility.
 
 
 def trust_db_path(path: str | Path | None = None) -> Path:
@@ -92,23 +53,7 @@ def load_trust_db(path: str | Path | None = None) -> dict[str, Any]:
 def _candidate_names(entry: Mapping[str, Any], collection: str) -> list[str]:
     """Return the canonical name and explicit aliases for either DB schema."""
     canonical_key = "app_name" if collection == "known_scams" else "product_name"
-    values: list[Any] = [entry.get(canonical_key), entry.get("name")]
-    aliases = entry.get("aliases", entry.get("alias", []))
-    if isinstance(aliases, str):
-        values.append(aliases)
-    elif isinstance(aliases, list):
-        values.extend(aliases)
-
-    result: list[str] = []
-    seen: set[str] = set()
-    for value in values:
-        if isinstance(value, str) and value.strip():
-            normalized = value.strip()
-            key = normalized.casefold()
-            if key not in seen:
-                seen.add(key)
-                result.append(normalized)
-    return result
+    return candidate_names(entry, canonical_key)
 
 
 def _entry_notes(entry: Mapping[str, Any], collection: str) -> str:
@@ -212,28 +157,19 @@ def find_trust_match(
             canonical = entry.get(canonical_key) or entry.get("name")
             if not isinstance(canonical, str) or not canonical.strip():
                 continue
-            for candidate in _candidate_names(entry, collection):
-                exact = int(normalized_query.casefold() == candidate.casefold())
-                # Fuzzy string/token-set scores can still overrate a single
-                # generic category word (e.g. "Unknown Assistant" vs "GAI
-                # Assistant"). Require an informative token overlap for
-                # non-exact matches while retaining exact aliases and distinct
-                # names such as "Genie".
-                if not exact and not _has_informative_token_overlap(
-                    normalized_query, candidate
-                ):
-                    continue
-
-                # WRatio supports common abbreviations/typos but can overrate a
-                # short shared fragment in a long listing alias. Cap it by token
-                # overlap as a second, numeric safeguard.
-                score = min(
-                    float(fuzz.WRatio(normalized_query, candidate)),
-                    float(fuzz.token_set_ratio(normalized_query, candidate)),
-                )
-                current = (score, exact, candidate, entry, collection)
-                if best is None or (score, exact) > (best[0], best[1]):
-                    best = current
+            # best_fuzzy_match applies the informative-token guard for
+            # non-exact candidates and caps WRatio by token-set ratio, so a
+            # shared generic word (e.g. "assistant") or a short shared
+            # fragment in a long alias cannot associate unrelated products.
+            match = best_fuzzy_match(
+                normalized_query, _candidate_names(entry, collection)
+            )
+            if match is None:
+                continue
+            score, exact, candidate = match
+            current = (score, exact, candidate, entry, collection)
+            if best is None or (score, exact) > (best[0], best[1]):
+                best = current
 
     # The spec described a cutoff above 80 and explicitly said to return no
     # match below it. We use strict >80 so a borderline score of exactly 80 is

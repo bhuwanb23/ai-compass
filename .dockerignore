@@ -1,0 +1,14 @@
+.git
+.github
+.freebuff
+backend/.venv
+backend/.env
+frontend/node_modules
+frontend/dist
+frontend/.env
+rust/target
+brag.mp4
+brag-output
+**/__pycache__
+**/*.pyc
+*.log

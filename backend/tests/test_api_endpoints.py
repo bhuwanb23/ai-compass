@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.main import app
 from backend.app.utils import llm_client
-from backend.app.utils.arena_client import _extract_rows, _normalize_rows
+from backend.app.utils.arena_client import _dated_probe_dates, _extract_rows, _normalize_rows, _parse_date
 from backend.app.utils.privacy_db_loader import find_privacy_match, load_privacy_db
 from backend.app.utils.trust_db_loader import find_trust_match, load_trust_db
 
@@ -234,7 +234,7 @@ def test_trending_returns_documented_risks_when_arena_is_unavailable(
     async def fail_upstream(_limit: int = 10):
         raise RuntimeError("upstream unavailable")
 
-    monkeypatch.setattr(trending_route, "fetch_top_text_models", fail_upstream)
+    monkeypatch.setattr(trending_route, "fetch_top_text_models_with_status", fail_upstream)
     response = client.get("/api/trending")
 
     assert response.status_code == 200
@@ -262,6 +262,31 @@ def test_trending_parses_arena_rows_without_inventing_rank_or_data():
     assert [row["model"] for row in normalized] == ["Model A", "Model B"]
     assert [row["rank"] for row in normalized] == [1, 2]
     assert _extract_rows({"updated_at": "2026-12-01", "leaderboards": {}}) is None
+
+
+def test_arena_normalize_keeps_vendor_as_provider():
+    rows = [
+        {"rank": 1, "model": "m1", "score": 1500, "vendor": "Anthropic"},
+        {"rank": 2, "model": "m2", "score": 1490, "provider": "OpenAI"},
+    ]
+    normalized = _normalize_rows(rows, limit=10)
+    assert normalized[0]["provider"] == "Anthropic"
+    assert normalized[1]["provider"] == "OpenAI"
+
+
+def test_arena_dated_probe_dates_step_weekly_backwards():
+    import datetime
+
+    probes = _dated_probe_dates(datetime.date(2026, 12, 10))
+    assert probes[0] == datetime.date(2026, 12, 10)
+    assert probes[1] == datetime.date(2026, 12, 3)
+    assert datetime.date(2026, 10, 1) in [
+        datetime.date(2026, 12, 10) - datetime.timedelta(days=7 * w) for w in range(13)
+    ]
+    assert len(probes) == 13
+    assert _parse_date("2026-12-10T15:56:47Z") == datetime.date(2026, 12, 10)
+    assert _parse_date("not-a-date") is None
+    assert _parse_date(None) is None
 
 
 def test_verdict_and_compare_validation_errors_are_422(client):
@@ -300,23 +325,32 @@ def test_missing_trust_db_fails_application_startup(monkeypatch: pytest.MonkeyPa
 
 
 def test_gemini_explanation_falls_back_per_call(monkeypatch: pytest.MonkeyPatch):
-    class FakeModel:
-        def generate_content(self, prompt: str, **_kwargs):
-            if "Mode: technical" in prompt:
+    class FakeModels:
+        def generate_content(self, model=None, contents="", config=None, **_kwargs):
+            if "Mode: technical" in contents:
                 raise RuntimeError("simulated provider failure")
             return SimpleNamespace(text="A cautious explanation based on supplied evidence.")
 
-    fake_genai = SimpleNamespace(
-        configure=lambda **_kwargs: None,
-        GenerativeModel=lambda _model: FakeModel(),
+    class FakeClient:
+        def __init__(self, api_key=None, **_kwargs):
+            assert api_key == "configured-test-key"
+            self.models = FakeModels()
+
+    fake_types = SimpleNamespace(
+        GenerateContentConfig=lambda **kwargs: SimpleNamespace(**kwargs),
+        HttpOptions=lambda **kwargs: SimpleNamespace(**kwargs),
     )
+    fake_genai = SimpleNamespace(Client=FakeClient, types=fake_types)
     monkeypatch.setattr(llm_client.settings, "gemini_api_key", "configured-test-key")
-    # Fake the parent package too: `import google.generativeai` resolves the
-    # submodule through the parent package attribute, so replacing only the
-    # sys.modules submodule entry is not enough when the real SDK is absent.
-    fake_google = SimpleNamespace(generativeai=fake_genai)
+    # Fake the parent packages too: `from google import genai` and
+    # `from google.genai import types` resolve through the parent package
+    # attributes, so replacing only the leaf sys.modules entries is not
+    # enough when the real SDK shape differs.
+    fake_google = SimpleNamespace(genai=fake_genai)
+    fake_google_genai_package = SimpleNamespace(types=fake_types, Client=FakeClient)
     monkeypatch.setitem(sys.modules, "google", fake_google)
-    monkeypatch.setitem(sys.modules, "google.generativeai", fake_genai)
+    monkeypatch.setitem(sys.modules, "google.genai", fake_google_genai_package)
+    monkeypatch.setitem(sys.modules, "google.genai.types", fake_types)
 
     context = {
         "trust_db_match": {"found": False, "evidence_sources": []},

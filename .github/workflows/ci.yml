@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Create venv and install pinned deps
+        run: |
+          python -m venv backend/.venv
+          backend/.venv/bin/python -m pip install -U pip
+          backend/.venv/bin/python -m pip install -r backend/requirements.txt maturin
+
+      - name: Build Rust extension into venv
+        run: |
+          cd rust
+          VIRTUAL_ENV="$GITHUB_WORKSPACE/backend/.venv" ../backend/.venv/bin/maturin develop
+
+      - name: Rust unit tests
+        run: cargo test --manifest-path rust/Cargo.toml
+
+      - name: Validate Phase 1 data
+        run: |
+          backend/.venv/bin/python backend/train/validate_phase1_data.py
+          backend/.venv/bin/python backend/train/validate_training_seed.py
+
+      # Tests import backend.* root-relative; pytest.ini puts the repo
+      # root on sys.path, so run from the repo root.
+      - name: Backend tests
+        run: backend/.venv/bin/python -m pytest backend/tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+        working-directory: frontend
+
+      - run: npm run build
+        working-directory: frontend
+
+      - run: npm run lint
+        working-directory: frontend
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Authoring machine had no Docker CLI; CI is where these images are
+      # actually build-verified.
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t ai-compass-backend .
+
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t ai-compass-frontend .

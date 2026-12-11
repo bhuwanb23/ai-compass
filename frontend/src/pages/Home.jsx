@@ -131,7 +131,12 @@ function TopModels({ data }) {
       {models.slice(0, 10).map((model, index) => (
         <li className="model-list__item" key={`${model.model}-${model.rank ?? index}`}>
           <span className="model-list__rank">{model.rank ?? index + 1}</span>
-          <span className="model-list__name">{model.model}</span>
+          <span className="model-list__name">
+            {model.model}
+            {(model.provider || model.vendor) && (
+              <span className="muted-copy"> · {model.provider || model.vendor}</span>
+            )}
+          </span>
           <span className="model-list__score">
             {model.score == null ? 'ELO unavailable' : `ELO ${model.score}`}
           </span>
@@ -174,7 +179,9 @@ function TrendingSections({ data, error }) {
       <Card className="trending-card">
         <CardHeader className="section-card-header">
           <div>
-            <p className="section-kicker">LIVE LEADERBOARD</p>
+            <p className="section-kicker">
+              {data?.top_models_snapshot_date ? 'DATED ARENA SNAPSHOT' : 'ARENA LEADERBOARD'}
+            </p>
             <CardTitle>Top Models</CardTitle>
           </div>
           <Badge variant="outline">Arena</Badge>
@@ -182,7 +189,9 @@ function TrendingSections({ data, error }) {
         <CardContent>
           <TopModels data={data} />
           <p className="scope-caption">
-            Rankings are shown only when current leaderboard rows are available.
+            {data?.top_models_snapshot_date
+              ? `Current leaderboard unavailable upstream; showing Arena's dated snapshot (${data.top_models_snapshot_date}${data.top_models_last_updated ? `, upstream last updated ${data.top_models_last_updated}` : ''}).`
+              : 'Rankings are shown only when current leaderboard rows are available.'}
           </p>
         </CardContent>
       </Card>

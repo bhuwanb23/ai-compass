@@ -11,10 +11,8 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from rapidfuzz import fuzz
-
 from .config import BACKEND_ROOT, settings
-from .trust_db_loader import _has_informative_token_overlap
+from .fuzzy_match import best_fuzzy_match, candidate_names
 
 DEFAULT_MATCH_THRESHOLD = 80.0
 
@@ -68,23 +66,7 @@ def load_privacy_db(path: str | Path | None = None) -> dict[str, Any]:
 
 def _candidate_names(entry: Mapping[str, Any]) -> list[str]:
     """Return the canonical product name and explicit aliases."""
-    values: list[Any] = [entry.get("product_name"), entry.get("name")]
-    aliases = entry.get("aliases", entry.get("alias", []))
-    if isinstance(aliases, str):
-        values.append(aliases)
-    elif isinstance(aliases, list):
-        values.extend(aliases)
-
-    result: list[str] = []
-    seen: set[str] = set()
-    for value in values:
-        if isinstance(value, str) and value.strip():
-            normalized = value.strip()
-            key = normalized.casefold()
-            if key not in seen:
-                seen.add(key)
-                result.append(normalized)
-    return result
+    return candidate_names(entry, "product_name")
 
 
 def _as_list(value: Any) -> list[Any]:
@@ -131,18 +113,12 @@ def find_privacy_match(
         canonical = entry.get("product_name") or entry.get("name")
         if not isinstance(canonical, str) or not canonical.strip():
             continue
-        for candidate in _candidate_names(entry):
-            exact = int(normalized_query.casefold() == candidate.casefold())
-            if not exact and not _has_informative_token_overlap(
-                normalized_query, candidate
-            ):
-                continue
-            score = min(
-                float(fuzz.WRatio(normalized_query, candidate)),
-                float(fuzz.token_set_ratio(normalized_query, candidate)),
-            )
-            if best is None or (score, exact) > (best[0], best[1]):
-                best = (score, exact, candidate, entry)
+        match = best_fuzzy_match(normalized_query, _candidate_names(entry))
+        if match is None:
+            continue
+        score, exact, candidate = match
+        if best is None or (score, exact) > (best[0], best[1]):
+            best = (score, exact, candidate, entry)
 
     if best is None or best[0] <= threshold:
         return None

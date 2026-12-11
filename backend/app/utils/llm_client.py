@@ -130,14 +130,22 @@ def generate_explanation_with_source(
         return fallback, "fallback"
 
     try:
-        import google.generativeai as genai
+        # Current google-genai SDK: a Client whose models service generates
+        # content. The deprecated google-generativeai SDK (module-level
+        # configure + GenerativeModel) is no longer used.
+        from google import genai
+        from google.genai import types as genai_types
 
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel(GEMINI_MODEL)
-        response = model.generate_content(
-            _prompt(verdict_data, normalized_mode),
-            generation_config={"temperature": 0.2, "max_output_tokens": 300},
-            request_options={"timeout": 15},
+        client = genai.Client(api_key=api_key)
+        config = genai_types.GenerateContentConfig(
+            temperature=0.2,
+            max_output_tokens=300,
+            http_options=genai_types.HttpOptions(timeout=15_000),
+        )
+        response = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=_prompt(verdict_data, normalized_mode),
+            config=config,
         )
         text = (getattr(response, "text", None) or "").strip()
         if not text:

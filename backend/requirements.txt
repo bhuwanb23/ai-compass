@@ -1,31 +1,37 @@
-# Python 3.11 recommended; pinned baseline from the Phase 0 plan.
+# Python >=3.11 (rust/pyproject.toml); pins below are the versions this
+# repo's test suite was verified against on Python 3.13 (2026-12-11).
+# Earlier pins (numpy 1.26.4 etc.) had no cp313 wheels; refresh was
+# deliberate, not incidental. See docs/CURRENT_STATUS.md (G9).
 # pydantic-settings is included because app/utils/config.py imports it.
 
 # Web framework
-fastapi==0.115.5
-uvicorn[standard]==0.32.1
-pydantic==2.10.1
-pydantic-settings==2.6.1
-python-dotenv==1.0.1
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
 
-# HTTP client
-httpx==0.28.0
+# HTTP client (certifi: explicit CA bundle used by arena_client's SSL
+# context alongside the OS trust store)
+httpx==0.29.0
+certifi==2026.11.20
 
 # ML core
-scikit-learn==1.5.2
-joblib==1.4.2
-numpy==1.26.4
-pandas==2.2.3
+scikit-learn==1.10.0
+joblib==1.6.0
+numpy==2.5.5
+pandas==3.1.2
 
 # NLP / embeddings
-sentence-transformers==3.3.1
+sentence-transformers==6.3.0
 
-# LLM client
-google-generativeai==0.8.3
+# LLM client (current Google Gen AI SDK; replaces the deprecated
+# google-generativeai package, support ended 2025-11-30)
+google-genai==3.9.0
 
 # Text processing
-rapidfuzz==3.10.1
-polars==1.14.0
+rapidfuzz==3.14.7
+polars==2.2.0
 
 # Development and tests
-pytest==8.3.4
+pytest==9.2.0
