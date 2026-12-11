@@ -1,7 +1,7 @@
 # AI Compass — Current Status
 
-**Snapshot date:** 2026-12-11 (third session; builds on commit `b5cbfe5` plus this session's uncommitted changes)
-**HEAD commit:** `33f166c` (on `main`, pushed — `origin/main` in sync, working tree clean)
+**Snapshot date:** 2026-12-11 (final pre-submission pass)
+**HEAD commit:** `b1c0ce9` (on `main`, pushed — `origin/main` in sync, working tree clean apart from the 60s v5 video commit)
 **One-line summary:** Phases 0–2 and 4–5 are implemented and the evidence-first prototype runs end-to-end (Genie → documented risk, Claude → identity-only, both with a scoped Privacy DB profile served). Phase 3 (ML training) remains closed by design with gate-checked scaffolding. This session additionally: fixed the Arena client (service moved to a versioned path; current snapshot is broken upstream, so dated snapshots are served and honestly labelled — verified live, 2026-10-01 snapshot), migrated the LLM client to `google-genai`, refreshed all Python pins to the tested Python 3.13 set, extracted a real shared `fuzzy_match.py` used by both DB loaders, added `pytest.ini` so tests run reliably from the repo root, completed a Phase 6 QA pass (API timing/edges + Chrome desktop/mobile screenshots), and added deployment/CI scaffolding (Dockerfiles, compose, GitHub Actions — images not buildable on this machine, CI becomes the verifier). Phases 7–9 (hosted deploy, demo/Devpost submission) are still not done; the early `brag` video assets exist.
 
 ---
@@ -49,6 +49,7 @@
 
 ### Demo video artifacts (post-Phase-5 commits)
 - `brag.mp4`, `brag-output/2026-12-02-115957/`, `brag-output/2026-12-03-115539/` — launch-video renders/scripts/share-copy (commits `279aa26`, `621b596`). This is Phase 8.3-adjacent work done early; no Loom/Devpost submission record exists.
+- **Final cut (v5) is committed and pushed:** root `brag.mp4` is 23 MB, 60.00s, 1920×1080/30fps, md5 `f4223096364122ab0401e6dd679a6bb2`; sources and QA stills live in `brag-output/2026-12-11-183420/`. Earlier cuts (v2–v4) are preserved untouched. The v5 renderer fixed a real perspective-warp bug (inverted + mis-solved homography) that had been misplacing every tilted card.
 
 ---
 
@@ -111,7 +112,8 @@
 | `google-genai` SDK | ✅ 3.9.0 installed; `Client(api_key=...)` constructs, `GenerateContentConfig`/`HttpOptions` import; live API call **not** run (no key, B6) |
 | Docker/CI | 🟡 Files written (`backend/Dockerfile`, `frontend/Dockerfile`+`nginx.conf`, `docker-compose.yml`, `.dockerignore`, `.github/workflows/ci.yml`); **not build-run here** (no Docker CLI) — first CI run verifies |
 | `cargo test` | ⚠️ Unchanged environment limitation on this Windows Store-Python box (compiles; exe cannot launch, 0xc0000022); CI (ubuntu) now runs it |
-| `git status` | This session's changes uncommitted on `main` (HEAD `b5cbfe5`); no incidental `Cargo.lock` churn |
+| `git status` | Clean on `main` at `b1c0ce9`; no incidental `Cargo.lock` churn |
+| **Interactive click-through (final pass)** | ✅ Real Chrome (CDP, headless, 1440×900) against live uvicorn + Vite: Home → `Genie AI Chatbot` → `Documented Risk` verdict with Trust-DB record and 3 source links; `Claude` → `Documented Legitimate` + Privacy Profile card; unknown name → `Insufficient Evidence`; Compare Genie/ChatGPT → two separate Trust/Privacy cards. **0 console errors, 0 page exceptions, 0 failed requests, no HTTP ≥400.** Mobile 390×844: horizontal overflow **0 px** |
 
 Not verified: live Gemini generation quality (no key, B6); Docker image builds (no CLI here — CI pending); hosted deployment (Phases 7–9); interactive click-through of verdict flow in a real browser session (screenshots + endpoint tests cover layout/contract). Prior-session records (55 tests, validators, build) superseded by this session's reruns above.
 
@@ -125,6 +127,25 @@ Not verified: live Gemini generation quality (no key, B6); Docker image builds (
 4. **LLM quality review (when a key exists):** set `GEMINI_API_KEY` locally, run verdicts across the four assessment states, review plain/technical quality + the plain-mode banned-word guard; the google-genai path is fake-tested only until then.
 5. **Data gate (only if reopening Phase 3):** collect defensible negative controls + complete feature vectors until ≥12 complete rows/class exist; keep source groups together; never train on the synthetic fixture. The gate-checked `train_classifier.py` will refuse until then — by design.
 6. **Doc hygiene (remaining, minor):** `BUILD_TRACKER` sandbox-path/`dev`-branch references.
+
+---
+
+## 7. Submission state (Devpost — ML Empowerment Build Challenge 4.0)
+
+Ready in the repo:
+- **Code + evidence data** (Trust DB 30 records, Privacy DB 25 profiles), Rust extension, 62 backend tests, CI green.
+- **Presentation:** high-end `README.md`, `assets/` logo/social/diagram/screenshot suite, MIT `LICENSE`, favicon/OG set.
+- **Submission pack:** `docs/DEVPOST_SUBMISSION.md` (copy-paste description, tech table, upload checklist, criteria map).
+- **Demo video:** `brag.mp4` (v5, 60s, 23 MB), validated and pushed.
+
+Still user-side (agent cannot do these):
+1. Upload `brag.mp4` to YouTube as **Unlisted** and paste the link into the Devpost video field (also replaces the one placeholder in `DEVPOST_SUBMISSION.md`).
+2. Add your name/role to the Team Details field (second placeholder).
+3. Confirm the deadline on the logged-in Devpost manage page — Devpost's official dates page said Dec 1, 2026, while aggregators report an extension to Dec 16, 2026.
+4. Optional but high-impact: a hosted live demo (needs your Railway/Render/Vercel account). The `Dockerfile`s, `docker-compose.yml` and `$PORT` handling are ready; until then the pack's "How to run" section covers it.
+5. Optional: GitHub repo description/topics/social preview (needs `gh` auth or the web UI).
+
+Known cosmetic debt: commit messages `a456454` and `b1c0ce9` contain chat prose rather than a summary. Fixing that means rewriting pushed history (force-push) — left alone deliberately.
 
 ---
 
